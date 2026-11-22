@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy for Cam PDF Scanner: Sign & QR",
-  "date": "Revision date: October 11, 2026",
+  "date": "Revision date: November 22, 2026",
   "intro": [
     {
       "type": "paragraph",
@@ -24,8 +24,8 @@
           "items": [
             "Scanning, document editing, signatures, optical character recognition (OCR), QR-code processing, and file generation take place on your device. Our account service does not provide cloud storage for your document content.",
             "Files may leave your device when you choose to share, print, export, back up, or open them using another service. That service handles the files under its own privacy practices.",
-            "In iOS V1, you can select **Skip** and use the document tools without creating an account. The two-output weekly allowance is stored on your device and is shared by guests and signed-in users. Signing in does not add uses or synchronize that allowance across devices.",
-            "iOS V1 does not offer advertisements, purchases, reward surveys, quests, usage refills, or push-notification registration. Android includes separate advertising, account, reward, notification, and purchase features.",
+            "On iOS and Android, you can use the document tools without signing in. In versions with guest exports, the two-export weekly guest allowance is stored on your device. On iOS, signing in does not change that local allowance.",
+            "Starting in version 2.0.4 on iOS, signed-in users can choose to watch a rewarded ad for an extra export. Android also offers rewarded ads and separately supports surveys, quests, notification registration, and Google Play purchases.",
             "Optional sign-in, analytics, diagnostics, and security services can process information separately from your documents. Using the app without an account does not mean that no technical information is processed.",
             "You can initiate account deletion inside the app or contact us through our [account-deletion page](https://www.djai.academy/Cam_PDF_Scan_Signer_QR-Gen/delete-account/)."
           ]
@@ -77,7 +77,7 @@
         },
         {
           "type": "paragraph",
-          "text": "On iOS V1, sign-in is optional and is not required to access the base document tools. Existing accounts may still contain records from earlier app versions or Android activity. These records do not increase the local iOS V1 allowance."
+          "text": "Sign-in is optional for the basic document tools. On supported versions, an account is required to earn and use extra exports from rewarded ads. On iOS the guest allowance stays device-local, while earned credits can be used on other iOS devices signed into the same account."
         }
       ]
     },
@@ -86,11 +86,11 @@
       "blocks": [
         {
           "type": "heading",
-          "text": "iOS V1"
+          "text": "iOS"
         },
         {
           "type": "paragraph",
-          "text": "The app stores the weekly allowance, reservations, completed-output usage, and reset information on your device. Sign-in does not grant additional uses. The app does not offer advertising or reward refills, preference-survey rewards, purchases, or push registration in this release. Technical analytics about a feature or completed operation are separate from the local allowance record."
+          "text": "iOS stores the base weekly allowance, reservations, completed-output usage, and reset information on the device. In version 2.0.4 and later, if you sign in and choose an ad, our service processes your account identifier, reward attempt and signed verification records, credit balance, and export reservation and completion records. Verification prevents duplicate credits, and the balance is available across signed-in iOS devices. iOS versions before this update do not have this rewarded ad feature."
         },
         {
           "type": "heading",
@@ -98,7 +98,7 @@
         },
         {
           "type": "paragraph",
-          "text": "Connected Android features may process account-linked allowance periods, export reservations and completion status, quest progress, reward balances, ad-verification transactions, timestamps, and synchronization information. Google Mobile Ads may receive a pseudonymous account value and reward-purpose information to support reward verification. Our service uses signed reward callbacks to validate rewards and prevent duplicate credits."
+          "text": "Connected Android features may process account-linked allowance periods, export reservations and completion status, quest progress, reward balances, ad-verification transactions, timestamps, and synchronization information. In versions with guest exports, signing in may share a device-installation identifier and that week’s local usage count so earlier guest exports count toward the account’s base allowance. Google Mobile Ads may receive a pseudonymous account value and reward-purpose information to support reward verification. Our service uses signed reward callbacks to validate rewards and prevent duplicate credits."
         },
         {
           "type": "paragraph",
@@ -160,7 +160,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Android uses Google Mobile Ads and Google's consent tools. Depending on region, consent, device settings, and available features, Google may process advertising and installation identifiers, IP address and approximate location, device and network information, ad requests, impressions and interactions, consent choices, diagnostics, and fraud-prevention signals."
+          "text": "Android, and iOS versions with optional rewarded ads, use Google Mobile Ads and Google's consent tools. Depending on region, consent, device settings, and available features, Google may process advertising and installation identifiers, IP address and approximate location, device and network information, ad requests, impressions and interactions, consent choices, diagnostics, and fraud-prevention signals."
         },
         {
           "type": "paragraph",
@@ -168,7 +168,7 @@
         },
         {
           "type": "paragraph",
-          "text": "iOS V1 disables ad initialization and ad requests. Android advertising features described here do not describe an active iOS V1 advertising service. We do not intentionally provide scanned documents, signatures, OCR text, or QR contents to advertising services."
+          "text": "The iOS reward flow requests non-personalized ads when a signed-in user chooses to watch one. Google may receive a pseudonymous account identifier and a reward-attempt identifier to verify credit. Earlier iOS versions with the local allowance do not show these ads. We do not intentionally provide scanned documents, signatures, OCR text, or QR contents to advertising services."
         }
       ]
     },
@@ -213,7 +213,7 @@
             ],
             [
               "Google Mobile Ads and Google's consent services",
-              "Android advertising, consent handling, measurement, fraud prevention, and reward verification"
+              "Android and supported iOS advertising, consent handling, measurement, fraud prevention, and reward verification"
             ],
             [
               "Google Play",
