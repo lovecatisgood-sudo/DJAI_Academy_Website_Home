@@ -498,8 +498,8 @@
       els.fileMeta.textContent = `${formatBytes(item.file.size)} · ${dimensions.width.toLocaleString()} × ${dimensions.height.toLocaleString()} px${queueMeta}`;
       els.tinyPreview.src = state.objectUrl;
       if (initializeDimensions) {
-        els.widthInput.value = dimensions.width;
-        els.heightInput.value = dimensions.height;
+        els.widthInput.value = document.body.dataset.presetWidth || dimensions.width;
+        els.heightInput.value = document.body.dataset.presetHeight || dimensions.height;
       }
       updatePercentageUI();
       updateQualityUI();
@@ -584,8 +584,10 @@
       const dimensions = orientedDimensions(state.bitmap, item.rotation);
       state.originalWidth = dimensions.width;
       state.originalHeight = dimensions.height;
-      els.widthInput.value = dimensions.width;
-      els.heightInput.value = dimensions.height;
+      if (document.body.dataset.presetCrop !== 'true') {
+        els.widthInput.value = dimensions.width;
+        els.heightInput.value = dimensions.height;
+      }
       els.fileMeta.textContent = `${formatBytes(item.file.size)} · ${dimensions.width.toLocaleString()} × ${dimensions.height.toLocaleString()} px · ${copy.rotation(item.rotation)}`;
       updatePercentageUI();
       showPreview('original');

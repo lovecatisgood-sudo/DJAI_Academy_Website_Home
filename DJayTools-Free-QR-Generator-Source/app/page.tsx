@@ -1,5 +1,7 @@
 "use client";
 
+import { qrInputInstruction } from "./qr-instructions";
+
 import { useEffect, useRef, useState } from "react";
 import type { CornerSquareType, DotType } from "qr-code-styling";
 import AdSenseAd from "./AdSenseAd";
@@ -47,6 +49,7 @@ const cornerStyles: { label: string; value: CornerSquareType }[] = [
 ];
 
 export default function Home({ toolSlug, pageCopy }: { toolSlug?: QrToolSlug; pageCopy?: QrPageCopy }) {
+  const inputInstruction = qrInputInstruction(pageCopy?.mode || "url", "th");
   const qrMount = useRef<HTMLDivElement>(null);
   const qrInstance = useRef<import("qr-code-styling").default | null>(null);
   const [taskPayload, setTaskPayload] = useState("https://www.djai.academy");
@@ -201,7 +204,7 @@ export default function Home({ toolSlug, pageCopy }: { toolSlug?: QrToolSlug; pa
             </fieldset>
 
             <fieldset className="control-block">
-              <legend><b>4</b> เพิ่มกรอบ <span>(ไม่บังคับ)</span></legend>
+              <legend><b>4</b> กรอบตัวอย่าง <span>(ไม่รวมในไฟล์ดาวน์โหลด)</span></legend>
               <div className="frame-options">
                 <button className={frame === "none" ? "selected" : ""} onClick={() => setFrame("none")} aria-pressed={frame === "none"}><span className="no-frame">×</span><small>ไม่มี</small></button>
                 <button className={frame === "simple" ? "selected" : ""} onClick={() => setFrame("simple")} aria-pressed={frame === "simple"}><span className="simple-frame" /><small>เรียบง่าย</small></button>
@@ -240,12 +243,12 @@ export default function Home({ toolSlug, pageCopy }: { toolSlug?: QrToolSlug; pa
       <section className="how-section" id="how">
         <div className="section-intro">
           <span className="step-tag">วิธีใช้งาน</span>
-          <h2>จากลิงก์เป็น QR<br />ใน 3 ขั้นตอนง่ายๆ</h2>
+          <h2>จากข้อมูลเป็น QR<br />ใน 3 ขั้นตอนง่ายๆ</h2>
           <p>ไม่ซับซ้อน ไม่ต้องเรียนรู้เยอะ แค่เครื่องมือที่ทำหน้าที่ของมันให้ดี</p>
         </div>
         <div className="steps">
-          <article><span>01</span><div className="step-icon">↗</div><h3>วางลิงก์</h3><p>ใส่เว็บไซต์ เมนู social profile ฟอร์ม หรือปลายทางออนไลน์ที่ต้องการ</p></article>
-          <article><span>02</span><div className="step-icon">✦</div><h3>ปรับแต่ง</h3><p>เลือกลาย มุม สี และกรอบให้เหมาะกับสไตล์ของคุณ</p></article>
+          <article><span>01</span><div className="step-icon">↗</div><h3>{inputInstruction.title}</h3><p>{inputInstruction.text}</p></article>
+          <article><span>02</span><div className="step-icon">✦</div><h3>ปรับแต่ง</h3><p>เลือกลาย มุม และสี กรอบใช้ตกแต่งภาพตัวอย่างเท่านั้น ไฟล์ดาวน์โหลดมีเฉพาะรหัส QR</p></article>
           <article><span>03</span><div className="step-icon">↓</div><h3>ดาวน์โหลดและแชร์</h3><p>บันทึกเป็น PNG หรือ SVG สำหรับใช้บนหน้าจอหรือพิมพ์</p></article>
         </div>
       </section>

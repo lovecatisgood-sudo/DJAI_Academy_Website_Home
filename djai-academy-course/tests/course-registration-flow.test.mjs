@@ -26,7 +26,7 @@ test("checks the authenticated school session with credentials", async () => {
   assert.match(component, /registrationUrlFor\("signup", locale\)/);
 });
 
-test("course CTAs no longer bypass account registration", async () => {
+test("undated course enquiries use contact rather than asking for payment", async () => {
   const pages = await Promise.all([
     source("page.jsx"),
     source("en/page.jsx"),
@@ -35,8 +35,8 @@ test("course CTAs no longer bypass account registration", async () => {
 
   for (const page of pages) {
     assert.doesNotMatch(page, /buy\.stripe\.com/);
-    assert.match(page, /CourseRegistrationLink/);
-    assert.match(page, /courseRegistrationUrls\.login/);
+    assert.match(page, /CourseContactLink/);
+    assert.doesNotMatch(page, /courseRegistrationUrls\.login/);
   }
 });
 

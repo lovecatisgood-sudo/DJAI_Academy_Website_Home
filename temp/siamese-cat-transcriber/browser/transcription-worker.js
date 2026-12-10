@@ -40,24 +40,35 @@ async function getPipeline(model, preferWebGpu) {
 }
 
 async function transcribe({ samples, model, language }) {
-  let chosen;
-  const preferWebGpu = Boolean(self.navigator && self.navigator.gpu);
+  let preferWebGpu = false;
   try {
-    chosen = await getPipeline(model, preferWebGpu);
-  } catch (error) {
-    if (!preferWebGpu) throw error;
-    post("status", { message: "WebGPU was unavailable; switching to local CPU…", engine: "CPU" });
-    chosen = await getPipeline(model, false);
+    preferWebGpu = Boolean(await self.navigator?.gpu?.requestAdapter());
+  } catch {
+    // An exposed API does not guarantee a usable GPU adapter.
   }
-
-  post("status", { message: "Transcribing on this device…", engine: chosen.device === "webgpu" ? "WebGPU" : "CPU" });
   const options = {
     return_timestamps: "word",
     chunk_length_s: 30,
     stride_length_s: 5
   };
   if (language && language !== "auto") options.language = language;
-  const output = await chosen.transcriber(new Float32Array(samples), options);
+  const run = async (useGpu) => {
+    const chosen = await getPipeline(model, useGpu);
+    post("status", { message: "Transcribing on this device…", engine: chosen.device === "webgpu" ? "WebGPU" : "CPU" });
+    return { chosen, output: await chosen.transcriber(new Float32Array(samples), options) };
+  };
+  let result;
+  try {
+    result = await run(preferWebGpu);
+  } catch (error) {
+    if (!preferWebGpu) throw error;
+    post("status", { message: "WebGPU was unavailable; switching to local CPU…", engine: "CPU" });
+    try { await activePipeline?.dispose?.(); } catch { /* Release a failed GPU pipeline when possible. */ }
+    activePipeline = undefined;
+    activeKey = undefined;
+    result = await run(false);
+  }
+  const { chosen, output } = result;
   const chunks = Array.isArray(output.chunks) ? output.chunks : [];
   const segments = chunks.map((chunk, index) => {
     const timestamp = Array.isArray(chunk.timestamp) ? chunk.timestamp : [null, null];

@@ -92,7 +92,7 @@ test("course schema is page-specific rather than inherited globally", () => {
   assert.doesNotMatch(layout, /"@type": "Course"/);
   const schema = read("djai-academy-course/app/CourseLandingSchema.jsx");
   assert.match(schema, /"@type": "Course"/);
-  assert.match(schema, /courseRegistrationUrls\.signup/);
+  assert.match(schema, /https:\/\/www\.djai\.academy\$\{path\}#pricing/);
   for (const source of [
     read("djai-academy-course/app/page.jsx"),
     read("djai-academy-course/app/en/page.jsx"),
@@ -150,10 +150,13 @@ test("the discovery graph exposes the required contextual journeys", () => {
   assert.match(qrJourney, /Cam PDF/);
   assert.match(read("djai-academy-course/app/en/page.jsx"), /course\/detail\/en/);
   assert.match(read("djai-academy-course/app/lib/courseRegistration.js"), /school\.djai\.academy/);
-  const paidCourseStart = read("djai-academy-course/app/CourseRegistrationLink.jsx");
+  const paidCourseEnquiry = read("djai-academy-course/app/lib/courseEnquiry.js");
+  assert.match(paidCourseEnquiry, /['"]enquiry_start['"]/);
+  assert.match(paidCourseEnquiry, /destination_type/);
+  assert.match(read("djai-academy-course/app/CourseContactLink.jsx"), /recordCourseEnquiry/);
   const freeCourseStart = read("Siamese-Cat-Dev-Bio-Site/src/CourseApp.tsx");
   const catalogStart = read("Siamese-Cat-Dev-Bio-Site/src/CoursesApp.tsx");
-  for (const source of [paidCourseStart, freeCourseStart, catalogStart]) {
+  for (const source of [freeCourseStart, catalogStart]) {
     assert.match(source, /['"]course_start['"]/);
     assert.match(source, /destination_type/);
     assert.doesNotMatch(source, /\bdestination:/);

@@ -15,6 +15,17 @@ const CAM_PDF_PRIVACY_LAST_MODIFIED = new Date("2026-09-06T00:00:00.000Z");
 const CAM_PDF_PRODUCT_LAST_MODIFIED = new Date("2026-09-06T00:00:00.000Z");
 const CAM_PDF_TERMS_LAST_MODIFIED = new Date("2026-09-06T00:00:00.000Z");
 const CAM_PDF_GUIDES_LAST_MODIFIED = new Date("2026-09-09T00:00:00.000Z");
+const QUALITY_REPAIR_LAST_MODIFIED = new Date("2026-12-10T00:00:00.000Z");
+const QUALITY_REPAIR_PATHS = new Set([
+  "/tools/video-to-text/", "/tools/video-to-text/en/",
+  ...["", "en/", "vi/"].map(locale => `/tools/resizeimg/passport-photo-resizer/${locale}`),
+  "/Cam_PDF_Scan_Signer_QR-Gen/",
+  "/Cam_PDF_Scan_Signer_QR-Gen/guides/remove-camscanner-watermark-free/",
+  ...["th", "vi", "zh-cn", "zh-tw"].map(locale => `/Cam_PDF_Scan_Signer_QR-Gen/guides/${locale}/remove-camscanner-watermark-free/`),
+  ...["", "url-qr-code-generator/", "wifi-qr-code-generator/", "vcard-qr-code-generator/", "text-qr-code-generator/", "email-qr-code-generator/", "whatsapp-qr-code-generator/", "qr-code-generator-with-logo/"].flatMap(tool => ["", "en/", "vi/"].map(locale => `/tools/qrgen/${tool}${locale}`))
+]);
+const MASTERCLASS_LAST_MODIFIED = new Date("2026-12-10T00:00:00.000Z");
+const MASTERCLASS_PATHS = new Set(["/course/", "/course/en/", "/course/vi/", "/course/detail/", "/course/detail/en/", "/course/detail/vi/"]);
 const TOOL_HELP_LAST_MODIFIED = new Date("2026-10-26T00:00:00.000Z");
 const WEBSITE_PRIVACY_LAST_MODIFIED = new Date("2026-10-26T00:00:00.000Z");
 const SEO_GROWTH_LAST_MODIFIED = new Date("2026-09-02T00:00:00.000Z");
@@ -167,7 +178,9 @@ export default async function sitemap() {
 
   const staticEntries = [...new Set(staticPaths)].map((path) => entry(
     path,
-    path.startsWith("/Cam_PDF_Scan_Signer_QR-Gen/guides/")
+    QUALITY_REPAIR_PATHS.has(path)
+      ? QUALITY_REPAIR_LAST_MODIFIED
+      : path.startsWith("/Cam_PDF_Scan_Signer_QR-Gen/guides/")
       ? CAM_PDF_GUIDES_LAST_MODIFIED
       : path === "/Cam_PDF_Scan_Signer_QR-Gen/privacy/"
       ? CAM_PDF_PRIVACY_LAST_MODIFIED
@@ -177,6 +190,8 @@ export default async function sitemap() {
       ? CAM_PDF_PRODUCT_LAST_MODIFIED
       : path === "/Cam_PDF_Scan_Signer_QR-Gen/terms/"
       ? CAM_PDF_TERMS_LAST_MODIFIED
+      : MASTERCLASS_PATHS.has(path)
+      ? MASTERCLASS_LAST_MODIFIED
       : TOOL_HELP_PATHS.has(path)
       ? TOOL_HELP_LAST_MODIFIED
       : isSeoGrowthRoute(path)

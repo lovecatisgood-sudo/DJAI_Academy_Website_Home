@@ -1,3 +1,4 @@
+import { CAM_PDF_APP_STORE_URL, camPdfAppStoreLabels } from "../../lib/camPdfStores";
 import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "../../components/SiteFooter";
@@ -56,7 +57,7 @@ export function generateLocalizedMetadata(content, locale) {
       }],
       type: "article",
       publishedTime: PUBLISHED_DATE,
-      modifiedTime: PUBLISHED_DATE,
+      modifiedTime: "2026-12-10",
       authors: ["DJAI Academy"]
     },
     twitter: {
@@ -95,7 +96,7 @@ export default function LocalizedWatermarkGuidePage({ content, locale }) {
         inLanguage: locale,
         image: "https://www.djai.academy/apps/cam-pdf/guides/watermark-guide-hero.webp",
         datePublished: PUBLISHED_DATE,
-        dateModified: PUBLISHED_DATE,
+        dateModified: "2026-12-10",
         articleSection: content.breadcrumbGuide,
         isAccessibleForFree: true,
         author: { "@type": "Organization", name: "DJAI Academy", url: "https://www.djai.academy/" },
@@ -231,6 +232,7 @@ export default function LocalizedWatermarkGuidePage({ content, locale }) {
                   {content.product.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
                   <div className={styles.actions}>
                     <a className={styles.primaryButton} href={PLAY_STORE_URL}>{content.product.play}</a>
+                    <a className={styles.secondaryButton} href={CAM_PDF_APP_STORE_URL}>{camPdfAppStoreLabels[locale]}</a>
                     <Link className={styles.secondaryButton} href={productPath}>{content.product.explore}</Link>
                   </div>
                   <p className={styles.platformNote}>{content.product.platform}</p>

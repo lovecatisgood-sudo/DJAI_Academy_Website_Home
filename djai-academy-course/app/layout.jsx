@@ -5,9 +5,9 @@ const BASE_PATH = "/course";
 
 export const metadata = {
   metadataBase: new URL("https://www.djai.academy"),
-  title: "AI Masterclass ออฟไลน์: สร้างโปรดักต์และจองที่นั่ง | DJAI",
+  title: "AI Masterclass ออฟไลน์: สร้างโปรดักต์และสอบถามรอบเรียนถัดไป | DJAI",
   description:
-    "ประเมิน AI Masterclass ออฟไลน์หนึ่งวันในประเทศไทย ดูผลลัพธ์ ราคา สถานที่ และจองที่นั่งเพื่อสร้างโปรดักต์จริงด้วย AI",
+    "ประเมิน AI Masterclass ออฟไลน์หนึ่งวันในประเทศไทย ดูผลลัพธ์ ราคา สถานที่ และติดต่อเพื่อสอบถามรอบเรียนถัดไปสำหรับการสร้างโปรดักต์จริงด้วย AI",
   alternates: {
     canonical: `${BASE_PATH}/`,
     languages: {
@@ -18,9 +18,9 @@ export const metadata = {
     }
   },
   openGraph: {
-    title: "AI Masterclass ออฟไลน์: สร้างโปรดักต์และจองที่นั่ง",
+    title: "AI Masterclass ออฟไลน์: สร้างโปรดักต์และสอบถามรอบเรียนถัดไป",
     description:
-      "ดูว่า workshop ออฟไลน์เหมาะกับคุณหรือไม่ ตรวจสอบราคาและสถานที่ แล้วสร้างบัญชี DJAI School เพื่อจองที่นั่ง",
+      "ดูว่า workshop ออฟไลน์เหมาะกับคุณหรือไม่ ตรวจสอบราคาและสถานที่ แล้วติดต่อเพื่อสอบถามรอบเรียนถัดไป",
     url: `${BASE_PATH}/`,
     siteName: "DJAI Academy",
     images: [`${BASE_PATH}/assets/DJAI-logo.webp`],

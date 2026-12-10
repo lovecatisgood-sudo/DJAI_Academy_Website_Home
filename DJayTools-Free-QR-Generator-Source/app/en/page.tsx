@@ -1,5 +1,7 @@
 "use client";
 
+import { qrInputInstruction } from "../qr-instructions";
+
 import { useEffect, useRef, useState } from "react";
 import type { CornerSquareType, DotType } from "qr-code-styling";
 import AdSenseAd from "../AdSenseAd";
@@ -47,6 +49,7 @@ const cornerStyles: { label: string; value: CornerSquareType }[] = [
 ];
 
 export default function Home({ toolSlug, pageCopy }: { toolSlug?: QrToolSlug; pageCopy?: QrPageCopy }) {
+  const inputInstruction = qrInputInstruction(pageCopy?.mode || "url", "en");
   const qrMount = useRef<HTMLDivElement>(null);
   const qrInstance = useRef<import("qr-code-styling").default | null>(null);
   const [taskPayload, setTaskPayload] = useState("https://www.djai.academy");
@@ -201,7 +204,7 @@ export default function Home({ toolSlug, pageCopy }: { toolSlug?: QrToolSlug; pa
             </fieldset>
 
             <fieldset className="control-block">
-              <legend><b>4</b> Add a frame <span>(optional)</span></legend>
+              <legend><b>4</b> Preview frame <span>(not included in downloads)</span></legend>
               <div className="frame-options">
                 <button className={frame === "none" ? "selected" : ""} onClick={() => setFrame("none")} aria-pressed={frame === "none"}><span className="no-frame">×</span><small>None</small></button>
                 <button className={frame === "simple" ? "selected" : ""} onClick={() => setFrame("simple")} aria-pressed={frame === "simple"}><span className="simple-frame" /><small>Simple</small></button>
@@ -240,12 +243,12 @@ export default function Home({ toolSlug, pageCopy }: { toolSlug?: QrToolSlug; pa
       <section className="how-section" id="how">
         <div className="section-intro">
           <span className="step-tag">HOW IT WORKS</span>
-          <h2>From link to QR in<br />three simple steps.</h2>
+          <h2>From details to QR in<br />three simple steps.</h2>
           <p>No learning curve. No complicated settings. Just a useful tool that gets out of your way.</p>
         </div>
         <div className="steps">
-          <article><span>01</span><div className="step-icon">↗</div><h3>Paste your link</h3><p>Add any website, menu, social profile, form, or online destination.</p></article>
-          <article><span>02</span><div className="step-icon">✦</div><h3>Make it yours</h3><p>Choose a pattern, corners, color, and frame that fit your style.</p></article>
+          <article><span>01</span><div className="step-icon">↗</div><h3>{inputInstruction.title}</h3><p>{inputInstruction.text}</p></article>
+          <article><span>02</span><div className="step-icon">✦</div><h3>Make it yours</h3><p>Choose a pattern, corners, and color. Frames decorate the preview only; downloaded files contain the QR code.</p></article>
           <article><span>03</span><div className="step-icon">↓</div><h3>Download &amp; share</h3><p>Save a crisp PNG or scalable SVG ready for screen or print.</p></article>
         </div>
       </section>

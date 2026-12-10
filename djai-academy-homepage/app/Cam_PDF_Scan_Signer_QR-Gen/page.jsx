@@ -1,3 +1,4 @@
+import { CAM_PDF_APP_STORE_URL } from "../lib/camPdfStores";
 import Image from "next/image";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
@@ -177,6 +178,7 @@ export default function CamPdfAppPage() {
               <a className={styles.secondaryButton} href="#product">
                 See scanner, signer, PDF, and QR features
               </a>
+              <a className={styles.secondaryButton} href={CAM_PDF_APP_STORE_URL} target="_blank" rel="noreferrer">Download on the App Store</a>
             </div>
             <p className={styles.heroPromise}>
               No added watermark on exported files. Account and usage conditions apply.
@@ -226,11 +228,12 @@ export default function CamPdfAppPage() {
             </p>
           </div>
           <ul>
-            <li>An account is required to use the app.</li>
-            <li>Exports use a weekly export allowance.</li>
-            <li>A one-time Remove Ads purchase includes unlimited exports.</li>
-            <li>Optional rewarded ads may add usage when available.</li>
-            <li>The app contains ads and in-app purchases.</li>
+            <li>Android: an account is required to use the app.</li>
+            <li>Android exports use a weekly export allowance.</li>
+            <li>On Android, a one-time Remove Ads purchase includes unlimited exports.</li>
+            <li>On Android, optional rewarded ads may add usage when available.</li>
+            <li>The Android app contains ads and in-app purchases.</li>
+            <li>iPhone: two exports each week; sign-in is optional, according to the App Store listing.</li>
           </ul>
         </section>
 
@@ -351,7 +354,7 @@ export default function CamPdfAppPage() {
             Download on Google Play
           </TrackedLink>
           <small>
-            Verified against the Google Play listing and DJAI app policy on September 6, 2026.
+            Android terms follow the Google Play listing and DJAI Android policy. iPhone availability and terms checked against the App Store listing on December 10, 2026.
           </small>
         </section>
       </main>

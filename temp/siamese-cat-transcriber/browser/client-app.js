@@ -65,7 +65,7 @@
 
   function getWorker() {
     if (worker) return worker;
-    worker = new Worker("/tools/video-to-text/transcription-worker.js", { type: "module" });
+    worker = new Worker("/tools/video-to-text/transcription-worker.js?v=20261210-cpu", { type: "module" });
     worker.onmessage = ({ data }) => {
       if (data.type === "status") setEngine(data.message, data.engine || "Local");
       if (data.type === "progress") {

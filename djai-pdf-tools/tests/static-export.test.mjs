@@ -21,7 +21,9 @@ test("all bilingual PDF tool pages are exported with metadata", () => {
     assert.match(html, new RegExp(`<html lang="${language}"`));
     assert.match(html, /DJTools/);
     assert.match(html, /application\/ld\+json/);
-    assert.match(html, /G-CGJ5BTR44T/);
+    assert.match(html, /analytics-consent\.js/);
+    assert.doesNotMatch(html, /googletagmanager\.com\/gtag\/js/);
+    assert.match(html, /ca-pub-3624708289866566/);
     assert.match(html, /rel="canonical"/);
     assert.match(html, /hrefLang="th"/i);
     assert.match(html, /hrefLang="en"/i);

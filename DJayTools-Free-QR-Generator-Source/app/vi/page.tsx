@@ -1,5 +1,7 @@
 "use client";
 
+import { qrInputInstruction } from "../qr-instructions";
+
 /* eslint-disable @next/next/no-html-link-for-pages -- Cross-app links must bypass this mounted app's basePath. */
 
 import { useEffect, useRef, useState } from "react";
@@ -17,6 +19,7 @@ const BASE_PATH = "/tools/qrgen";
 const assetPath = (path: string) => `${BASE_PATH}/${path}`;
 
 export default function VietnameseQrGenerator({ toolSlug, pageCopy }: { toolSlug?: QrToolSlug; pageCopy?: QrPageCopy }) {
+  const inputInstruction = qrInputInstruction(pageCopy?.mode || "url", "vi");
   const qrMount = useRef<HTMLDivElement>(null);
   const qrInstance = useRef<import("qr-code-styling").default | null>(null);
   const [payload, setPayload] = useState("https://www.djai.academy");
@@ -102,7 +105,7 @@ export default function VietnameseQrGenerator({ toolSlug, pageCopy }: { toolSlug
       </section>
       {downloaded && <QrSuccessJourney language="vi" currentTool={currentTool} sourcePath={sourcePath} />}
       <section className="trust-strip" aria-label="Lợi ích"><div><b>∞</b><span><strong>Không giới hạn</strong><small>Tạo bao nhiêu mã tùy nhu cầu</small></span></div><div><b>◌</b><span><strong>Riêng tư</strong><small>Dữ liệu ở trong trình duyệt</small></span></div><div><b>↯</b><span><strong>Tải ngay</strong><small>PNG và SVG sẵn sàng sử dụng</small></span></div></section>
-      <section className="how-section"><div className="section-intro"><span className="step-tag">CÁCH SỬ DỤNG</span><h2>Từ dữ liệu thành QR<br />trong ba bước.</h2><p>Nhập đúng thông tin, chọn kiểu hiển thị rồi tải file.</p></div><div className="steps"><article><span>01</span><div className="step-icon">↗</div><h3>Nhập dữ liệu</h3><p>Thêm URL, Wi-Fi, liên hệ, email hoặc văn bản cần chia sẻ.</p></article><article><span>02</span><div className="step-icon">✦</div><h3>Tùy chỉnh</h3><p>Chọn họa tiết, góc và màu phù hợp.</p></article><article><span>03</span><div className="step-icon">↓</div><h3>Tải và kiểm tra</h3><p>Lưu PNG hoặc SVG rồi quét thử trước khi in.</p></article></div></section>
+      <section className="how-section"><div className="section-intro"><span className="step-tag">CÁCH SỬ DỤNG</span><h2>Từ dữ liệu thành QR<br />trong ba bước.</h2><p>Nhập đúng thông tin, chọn kiểu hiển thị rồi tải file.</p></div><div className="steps"><article><span>01</span><div className="step-icon">↗</div><h3>{inputInstruction.title}</h3><p>{inputInstruction.text}</p></article><article><span>02</span><div className="step-icon">✦</div><h3>Tùy chỉnh</h3><p>Chọn họa tiết, góc và màu phù hợp.</p></article><article><span>03</span><div className="step-icon">↓</div><h3>Tải và kiểm tra</h3><p>Lưu PNG hoặc SVG rồi quét thử trước khi in.</p></article></div></section>
       <section className="final-cta"><div><span className="step-tag">SẴN SÀNG</span><h2>Mã QR tiếp theo<br />chỉ cách vài giây.</h2></div><button className="primary" onClick={scrollToGenerator}>Tạo mã QR miễn phí <span>↗</span></button></section>
       <section className="developer-profile" id="profile"><div className="developer-logo-stage"><img src={assetPath("siamese-cat-dev-logo.webp")} alt="Siamese Cat Dev" width="900" height="900" loading="lazy" /></div><div className="developer-profile-copy"><span className="step-tag">NHÀ PHÁT TRIỂN</span><h2>Được xây dựng bởi<br /><em>Siamese Cat Dev.</em></h2><p>Một công cụ thực tế của hệ sinh thái DJAI Academy, được thiết kế để xử lý công việc ngay trong trình duyệt mà không buộc bạn tạo tài khoản.</p><div className="developer-tags"><span>Thiết kế sản phẩm</span><span>Phát triển phần mềm</span><span>Đào tạo</span></div></div></section>
       <ToolDiscoveryFooter language="vi" currentTool={toolSlug} />

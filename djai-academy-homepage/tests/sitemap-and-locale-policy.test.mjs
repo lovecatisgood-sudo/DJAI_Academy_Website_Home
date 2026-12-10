@@ -65,3 +65,19 @@ test("only the 55 repaired suite pages receive the new help timestamp", async ()
   assert.equal(actual.length, 55); assert.deepEqual([...actual].sort(), expected.sort());
   assert.equal(entries.some((entry) => entry.url.endsWith("/Cam_PDF_Scan_Signer_QR-Gen/privacy/th/")), false);
 });
+
+
+test("only the repaired course, QR, scanner and passport and transcription pages receive the December timestamp", async () => {
+  const executable = sitemap.replace(/^import .*;$/gm, "").replace("export default async function sitemap", "async function sitemap").replace("export const revalidate", "const revalidate");
+  const entries = await runInNewContext(executable + ";sitemap()", {
+    getAllPosts: async () => [], getAllThaiPosts: async () => [], getPostsByCategory: async () => [],
+    SIAMESE_CAT_DEV_CATEGORY: "Siamese Cat Dev", viBlogPosts: [], videoToolSlugs: []
+  });
+  const actual = entries.filter(entry => entry.lastModified.toISOString() === "2026-12-10T00:00:00.000Z").map(entry=>new URL(entry.url).pathname);
+  const expected=["/course/", "/course/en/", "/course/vi/", "/course/detail/", "/course/detail/en/", "/course/detail/vi/", "/Cam_PDF_Scan_Signer_QR-Gen/", "/Cam_PDF_Scan_Signer_QR-Gen/guides/remove-camscanner-watermark-free/", ...["th","vi","zh-cn","zh-tw"].map(l=>`/Cam_PDF_Scan_Signer_QR-Gen/guides/${l}/remove-camscanner-watermark-free/`), ...["","url-qr-code-generator/","wifi-qr-code-generator/","vcard-qr-code-generator/","text-qr-code-generator/","email-qr-code-generator/","whatsapp-qr-code-generator/","qr-code-generator-with-logo/"].flatMap(t=>["","en/","vi/"].map(l=>`/tools/qrgen/${t}${l}`))];
+  expected.push(...["", "en/", "vi/"].map(locale=>`/tools/resizeimg/passport-photo-resizer/${locale}`));
+  expected.push("/tools/video-to-text/", "/tools/video-to-text/en/");
+  assert.equal(actual.length,41);
+  assert.deepEqual([...actual].sort(), expected.sort());
+  assert.equal(entries.some(entry=> /\/course\/(?:detail\/)?zh-/.test(entry.url)), false);
+});

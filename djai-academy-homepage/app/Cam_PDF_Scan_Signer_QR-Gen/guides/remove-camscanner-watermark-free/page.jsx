@@ -1,3 +1,4 @@
+import { CAM_PDF_APP_STORE_URL } from "../../../lib/camPdfStores";
 import Image from "next/image";
 import Link from "next/link";
 import SiteFooter from "../../../components/SiteFooter";
@@ -32,7 +33,7 @@ export const metadata = {
     ],
     type: "article",
     publishedTime: PUBLISHED_DATE,
-    modifiedTime: PUBLISHED_DATE,
+    modifiedTime: "2026-12-10",
     authors: ["DJAI Academy"]
   },
   twitter: {
@@ -80,7 +81,7 @@ const comparisonRows = [
     app: "Cam PDF",
     freeExport: "No added Cam PDF watermark",
     detail:
-      "Cam PDF exports clean files in the free version. An account, ads, and a weekly export allowance apply; rewarded ads can add usage. Available for Android and iPhone.",
+      "Cam PDF exports clean files in the free version. On Android, an account, ads, and a weekly export allowance apply; rewarded ads can add usage. The iPhone listing offers two exports each week and sign-in is optional.",
     source: "Cam PDF product details",
     href: APP_PATH
   }
@@ -115,7 +116,7 @@ const faqs = [
   {
     question: "Is Cam PDF really free and unlimited?",
     answer:
-      "Cam PDF has free document features and does not add a Cam PDF watermark to exports, but it is not marketed as unlimited. It uses an account, advertising, and a weekly export allowance, with optional rewarded ads that can add usage."
+      "Cam PDF has free document features and does not add a Cam PDF watermark to exports, but it is not marketed as unlimited. On Android it uses an account, advertising, and a weekly export allowance, with optional rewarded ads that can add usage. On iPhone, the App Store lists two exports each week and sign-in is optional."
   }
 ];
 
@@ -128,7 +129,7 @@ const structuredData = {
       description: metadata.description,
       image: `https://www.djai.academy/apps/cam-pdf/guides/watermark-guide-hero.webp`,
       datePublished: PUBLISHED_DATE,
-      dateModified: PUBLISHED_DATE,
+      dateModified: "2026-12-10",
       articleSection: "Cam PDF Guides",
       isAccessibleForFree: true,
       author: { "@type": "Organization", name: "DJAI Academy", url: "https://www.djai.academy/" },
@@ -426,7 +427,7 @@ export default function RemoveCamScannerWatermarkGuidePage() {
                   </p>
                   <p>
                     The app combines multi-page scanning, edge correction, PDF organization,
-                    signing, compression, file naming, and QR tools. It uses an account, advertising,
+                    signing, compression, file naming, and QR tools. On Android it uses an account, advertising,
                     and a weekly export allowance; optional rewarded ads can add usage. That is more
                     accurate than calling it unlimited.
                   </p>
@@ -434,13 +435,13 @@ export default function RemoveCamScannerWatermarkGuidePage() {
                     <a className={styles.primaryButton} href={PLAY_STORE_URL}>
                       Get Cam PDF on Google Play
                     </a>
+                    <a className={styles.secondaryButton} href={CAM_PDF_APP_STORE_URL}>Download on the App Store</a>
                     <Link className={styles.secondaryButton} href={APP_PATH}>
                       Explore Cam PDF
                     </Link>
                   </div>
                   <p className={styles.platformNote}>
-                    Available for Android and iPhone. The verified Android store link is provided
-                    here; the iPhone listing is not linked until DJAI has its final public App Store URL.
+                    Available for Android and iPhone. On iPhone, the App Store listing offers two exports each week and sign-in is optional. Check the listing and your installed version for current conditions.
                   </p>
                 </div>
                 <figure className={styles.phoneFigure}>

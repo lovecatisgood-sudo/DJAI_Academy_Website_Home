@@ -15,14 +15,13 @@ import {
 } from "lucide-react";
 import SiteFooter from "../SiteFooter";
 import SiteHeader from "../SiteHeader";
-import CourseRegistrationLink from "../CourseRegistrationLink";
+import CourseContactLink from "../CourseContactLink";
 import CourseLandingSchema from "../CourseLandingSchema";
-import { courseRegistrationUrls } from "../lib/courseRegistration";
 
 export const metadata = {
-  title: "Offline AI Masterclass in Thailand: Build and Reserve | DJAI",
+  title: "Offline AI Masterclass in Thailand: Build and Enquire | DJAI",
   description:
-    "Evaluate DJAI's one-day offline AI Masterclass in Thailand. Review the outcome, price, location, and seat-reservation path before you enroll.",
+    "Evaluate DJAI's one-day offline AI Masterclass in Thailand. Review the outcome, price, location, and seat-enquiry details before you enroll.",
   alternates: {
     canonical: "/course/en/",
     languages: {
@@ -33,8 +32,8 @@ export const metadata = {
     }
   },
   openGraph: {
-    title: "Offline AI Masterclass in Thailand: Build and Reserve",
-    description: "Review the outcome, price, location, and reservation path for DJAI's one-day offline AI Masterclass.",
+    title: "Offline AI Masterclass in Thailand: Build and Enquire",
+    description: "Review the outcome, price, location, and enquiry details for DJAI's one-day offline AI Masterclass.",
     url: "/course/en/",
     images: ["/course/assets/community2-display.webp"],
     type: "website",
@@ -109,11 +108,11 @@ const faqs = [
   },
   {
     q: "Is the workshop one day or four days?",
-    a: "This page is aligned around one intensive workshop day: 22 August 2026, 09:30 AM to 04:00 PM, with a full day of hands-on learning."
+    a: "The workshop is designed as one intensive day of hands-on learning. Contact us for the next lesson date and time."
   },
   {
-    q: "How do I reserve a seat?",
-    a: "Create a free DJAI School account or sign in with an existing account. You will then return to complete your details, make the secure payment, and confirm your offline-class seat."
+    q: "How do I ask about the next lesson?",
+    a: "Email contact@djai.academy for the next lesson date, time and enrollment details before confirming your place."
   }
 ];
 
@@ -152,31 +151,28 @@ export default function Home() {
           </h1>
           <p>
             Decide whether this hands-on workshop fits you, then review the
-            outcome, price, location, and reservation path before building a
+            outcome, price, location, and enquiry details before building a
             working digital product with AI and no-code tools.
           </p>
 
           <div className="event-strip">
             <span className="pulse-dot" />
             <strong>Next Workshop:</strong>
-            <span>22 August 2026 | 09:30 AM - 04:00 PM</span>
-            <em>Limited Seats</em>
+            <span>Contact us for the next lesson</span>
+            <em>Enquire for details</em>
             <ChevronRight size={16} />
           </div>
 
           <div className="hero-actions">
-            <CourseRegistrationLink>
-              Create Free Account &amp; Reserve <ArrowRight size={18} />
-            </CourseRegistrationLink>
+            <CourseContactLink>
+              Contact Us for the Next Lesson <ArrowRight size={18} />
+            </CourseContactLink>
             <a className="button button-ghost" href={detailHref}>
               Explore Course <ArrowUpRight size={18} />
             </a>
           </div>
 
-          <p className="account-entry-note">
-            A free DJAI School account or higher is required.{" "}
-            <a href={courseRegistrationUrls.login}>Already have an account? Sign in</a>
-          </p>
+          <p className="account-entry-note">Contact us for the next lesson date and details before enrolling.</p>
 
           <div className="hero-metrics" aria-label="Workshop highlights">
             <div>
@@ -437,17 +433,17 @@ export default function Home() {
             </h3>
             <p>
               Take your first step into the world of AI creation with our
-              upcoming hands-on workshop.
+              hands-on workshop. Contact us to confirm the next lesson.
             </p>
 
             <div className="info-grid">
               <div>
                 <span>Date</span>
-                <strong>22 August 2026</strong>
+                <strong>Contact us for the next date</strong>
               </div>
               <div>
                 <span>Time</span>
-                <strong>09:30 AM - 04:00 PM</strong>
+                <strong>Confirmed on enquiry</strong>
               </div>
               <div>
                 <span>Venue</span>
@@ -468,18 +464,18 @@ export default function Home() {
               <a className="button button-map" href={mapHref} target="_blank" rel="noreferrer">
                 View Google Map <MapPin size={18} />
               </a>
-              <CourseRegistrationLink>
-                Reserve Your Seat
-              </CourseRegistrationLink>
+              <CourseContactLink>
+                Contact Us for the Next Lesson
+              </CourseContactLink>
             </div>
           </div>
 
           <aside className="date-tile" aria-label="Workshop date">
             <div>
-              <strong>22</strong>
-              <span>August</span>
+              <strong>Ask us</strong>
+              <span>Next lesson</span>
             </div>
-            <p>Seats are filling fast</p>
+            <p>Contact us for details</p>
           </aside>
         </div>
 
@@ -490,13 +486,10 @@ export default function Home() {
               <small>THB</small> 5,999 <del>8,999</del>
             </h3>
             <p>One-time payment per pax. Full workshop access included.</p>
-            <CourseRegistrationLink>
-              Reserve Your Seat <ArrowRight size={18} />
-            </CourseRegistrationLink>
-            <small>
-              DJAI School account required ·{" "}
-              <a href={courseRegistrationUrls.login}>Sign in with an existing account</a>
-            </small>
+            <CourseContactLink>
+              Contact Us for the Next Lesson <ArrowRight size={18} />
+            </CourseContactLink>
+
           </article>
 
           <article className="included-card">
@@ -516,7 +509,7 @@ export default function Home() {
               <Users size={32} />
             </GlowIcon>
             <h3>
-              Limited Seats <GradientText>Available</GradientText>
+              Small-Group <GradientText>Workshop</GradientText>
             </h3>
             <p>
               To keep the workshop interactive and hands-on, seats are limited

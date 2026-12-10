@@ -332,25 +332,12 @@ async function verify() {
     failures.push(`/api/course-interest: expected cross-site POST to return 403, received ${courseInterestCrossSiteResponse.status}`);
   }
 
-  const courseRegistrationChecks = [
-    { route: "/course/", accountCopy: "ต้องมีบัญชี DJAI School" },
-    { route: "/course/en/", accountCopy: "A free DJAI School account" },
-    { route: "/course/detail/", accountCopy: "ต้องมีบัญชี DJAI School" },
-    { route: "/course/detail/en/", accountCopy: "A free DJAI School account" },
-    { route: "/course/vi/", accountCopy: "Cần tài khoản DJAI School miễn phí" },
-    { route: "/course/detail/vi/", accountCopy: "Cần tài khoản DJAI School miễn phí" }
-  ];
-  const courseSignupHref =
-    "https://school.djai.academy/signup?intent=offline-course&amp;course_id=ai-masterclass";
-  const courseLoginHref =
-    "https://school.djai.academy/login?intent=offline-course&amp;course_id=ai-masterclass";
-
-  for (const check of courseRegistrationChecks) {
-    const html = await fetch(`${origin}${check.route}`).then((response) => response.text());
-    if (!html.includes(courseSignupHref)) failures.push(`${check.route}: missing account-first course signup URL`);
-    if (!html.includes(courseLoginHref)) failures.push(`${check.route}: missing existing-account login URL`);
-    if (!html.includes(check.accountCopy)) failures.push(`${check.route}: missing school-account requirement copy`);
-    if (html.includes("buy.stripe.com")) failures.push(`${check.route}: still exposes direct Stripe checkout`);
+  const courseEnquiryRoutes = ["/course/", "/course/en/", "/course/detail/", "/course/detail/en/", "/course/vi/", "/course/detail/vi/"];
+  for (const route of courseEnquiryRoutes) {
+    const html = await fetch(`${origin}${route}`).then((response) => response.text());
+    if (!html.includes("mailto:contact@djai.academy?subject=AI%20Masterclass%20next%20lesson")) failures.push(`${route}: missing next-lesson email enquiry`);
+    if (/2026-08-22|EventScheduled|LimitedAvailability/.test(html)) failures.push(`${route}: expired scheduled event remains`);
+    if (html.includes("buy.stripe.com")) failures.push(`${route}: still exposes direct Stripe checkout`);
   }
 
   const retiredOnboardingResponse = await fetch(`${origin}/api/academy-onboarding/`, {
@@ -545,30 +532,30 @@ async function verify() {
   const sitemapBody = await fetch(`${origin}/sitemap.xml`).then((response) => response.text());
   for (const [path, expectedLastModified] of [
     ["/Cam_PDF_Scan_Signer_QR-Gen/privacy/", "2026-09-06T00:00:00.000Z"],
-    ["/Cam_PDF_Scan_Signer_QR-Gen/", "2026-09-06T00:00:00.000Z"],
+    ["/Cam_PDF_Scan_Signer_QR-Gen/", "2026-12-10T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/terms/", "2026-09-06T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/", "2026-09-09T00:00:00.000Z"],
-    ["/Cam_PDF_Scan_Signer_QR-Gen/guides/remove-camscanner-watermark-free/", "2026-09-09T00:00:00.000Z"],
+    ["/Cam_PDF_Scan_Signer_QR-Gen/guides/remove-camscanner-watermark-free/", "2026-12-10T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/scan-multiple-pages-to-pdf-android/", "2026-09-09T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/share-pdf-with-qr-code/", "2026-09-09T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/scan-sign-send-pdf-android/", "2026-09-09T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/th/", "2026-09-09T00:00:00.000Z"],
-    ["/Cam_PDF_Scan_Signer_QR-Gen/guides/th/remove-camscanner-watermark-free/", "2026-09-09T00:00:00.000Z"],
+    ["/Cam_PDF_Scan_Signer_QR-Gen/guides/th/remove-camscanner-watermark-free/", "2026-12-10T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/th/scan-multiple-pages-to-pdf-android/", "2026-09-09T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/th/share-pdf-with-qr-code/", "2026-09-09T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/th/scan-sign-send-pdf-android/", "2026-09-09T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/vi/", "2026-09-09T00:00:00.000Z"],
-    ["/Cam_PDF_Scan_Signer_QR-Gen/guides/vi/remove-camscanner-watermark-free/", "2026-09-09T00:00:00.000Z"],
+    ["/Cam_PDF_Scan_Signer_QR-Gen/guides/vi/remove-camscanner-watermark-free/", "2026-12-10T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/vi/scan-multiple-pages-to-pdf-android/", "2026-09-09T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/vi/share-pdf-with-qr-code/", "2026-09-09T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/vi/scan-sign-send-pdf-android/", "2026-09-09T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/zh-cn/", "2026-09-09T00:00:00.000Z"],
-    ["/Cam_PDF_Scan_Signer_QR-Gen/guides/zh-cn/remove-camscanner-watermark-free/", "2026-09-09T00:00:00.000Z"],
+    ["/Cam_PDF_Scan_Signer_QR-Gen/guides/zh-cn/remove-camscanner-watermark-free/", "2026-12-10T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/zh-cn/scan-multiple-pages-to-pdf-android/", "2026-09-09T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/zh-cn/share-pdf-with-qr-code/", "2026-09-09T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/zh-cn/scan-sign-send-pdf-android/", "2026-09-09T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/zh-tw/", "2026-09-09T00:00:00.000Z"],
-    ["/Cam_PDF_Scan_Signer_QR-Gen/guides/zh-tw/remove-camscanner-watermark-free/", "2026-09-09T00:00:00.000Z"],
+    ["/Cam_PDF_Scan_Signer_QR-Gen/guides/zh-tw/remove-camscanner-watermark-free/", "2026-12-10T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/zh-tw/scan-multiple-pages-to-pdf-android/", "2026-09-09T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/zh-tw/share-pdf-with-qr-code/", "2026-09-09T00:00:00.000Z"],
     ["/Cam_PDF_Scan_Signer_QR-Gen/guides/zh-tw/scan-sign-send-pdf-android/", "2026-09-09T00:00:00.000Z"],

@@ -26,8 +26,8 @@ test("paid Masterclass landing owns evaluation and registration intent", () => {
   assert.match(paidEn, /Offline AI Masterclass/);
   assert.match(paidVi, /AI Masterclass trực tiếp/);
   for (const source of [paidTh, paidEn, paidVi]) {
-    assert.match(source, /CourseRegistrationLink/);
-    assert.match(source, /courseRegistrationUrls\.login/);
+    assert.match(source, /CourseContactLink/);
+    assert.doesNotMatch(source, /courseRegistrationUrls\.login/);
   }
 });
 
@@ -104,10 +104,10 @@ test("School owns future public learning discovery while legacy pages remain fun
 });
 
 test("approved paid-course facts remain unchanged", () => {
-  assert.match(paidEn, /22 August 2026/);
+  assert.match(paidEn, /Contact Us for the Next Lesson/);
   assert.match(paidEn, /5,999/);
-  assert.match(paidTh, /22 สิงหาคม 2026/);
+  assert.match(paidTh, /สอบถามรอบเรียนถัดไป/);
   assert.match(paidTh, /5,999/);
-  assert.match(paidVi, /22 tháng 8, 2026/);
+  assert.match(paidVi, /Liên hệ về lớp học tiếp theo/);
   assert.match(paidVi, /5\.999/);
 });

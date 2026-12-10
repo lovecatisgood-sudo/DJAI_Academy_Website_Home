@@ -57,7 +57,7 @@ test("access conditions are visible and unsupported roadmap copy is absent", () 
 });
 
 test("verification date and current Google Play release are explicit", () => {
-  assert.match(pageSource, /Verified against the Google Play listing and DJAI app policy on September 6, 2026\./);
+  assert.match(pageSource, /iPhone availability and terms checked against the App Store listing on December 10, 2026\./);
   assert.match(pageSource, /Version 2\.0\.1/);
   assert.match(pageSource, /Updated August 31, 2026/);
 });

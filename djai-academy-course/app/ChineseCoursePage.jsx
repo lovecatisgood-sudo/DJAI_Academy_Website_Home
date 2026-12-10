@@ -1,8 +1,7 @@
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import CourseRegistrationLink from "./CourseRegistrationLink";
+import CourseContactLink from "./CourseContactLink";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
-import { registrationUrlFor } from "./lib/courseRegistration";
 
 export function chineseCourseMetadata(content, detail = false) {
   const path = `/course/${detail ? "detail/" : ""}${content.segment}/`;
@@ -56,7 +55,7 @@ export default function ChineseCoursePage({ content, detail = false }) {
           <h1>{content.hero.title}</h1>
           <p>{content.hero.copy}</p>
           <div className="hero-actions">
-            <CourseRegistrationLink locale={content.locale}>{content.hero.primary} <ArrowRight size={18} /></CourseRegistrationLink>
+            <CourseContactLink>{content.hero.primary} <ArrowRight size={18} /></CourseContactLink>
             <a className="button button-ghost" href={detail ? "#curriculum" : detailPath}>{content.hero.secondary}</a>
           </div>
           <p className="account-entry-note">{content.notice}</p>
@@ -96,8 +95,8 @@ export default function ChineseCoursePage({ content, detail = false }) {
       <section className="section detail-cta">
         <div><span>{content.pricingTitle}</span><h2>{content.ctaTitle}</h2><p>{content.pricing}</p><p>{content.ctaCopy}</p></div>
         <div className="detail-cta-action">
-          <CourseRegistrationLink locale={content.locale}>{content.cta} <ArrowRight size={18} /></CourseRegistrationLink>
-          <a className="detail-account-login" href={registrationUrlFor("login", content.locale)}>{content.login}</a>
+          <CourseContactLink>{content.cta} <ArrowRight size={18} /></CourseContactLink>
+
         </div>
       </section>
 

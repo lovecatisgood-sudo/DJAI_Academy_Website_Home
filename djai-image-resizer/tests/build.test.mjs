@@ -171,7 +171,7 @@ test("display assets and analytics are optimized for initial load", () => {
   for (const file of ["index.html", "en/index.html"]) {
     const html = readFileSync(join(publicDir, file), "utf8");
     assert.doesNotMatch(html, /<script async src="https:\/\/www\.googletagmanager\.com/);
-    assert.match(html, /requestIdleCallback/);
+    assert.match(html, /analytics-consent\.js/);
     assert.match(html, /djai-academy-logo\.webp/);
   }
 });

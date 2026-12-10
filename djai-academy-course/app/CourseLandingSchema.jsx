@@ -1,5 +1,3 @@
-import { courseRegistrationUrls } from "./lib/courseRegistration";
-
 export default function CourseLandingSchema({ locale, name, description, path }) {
   const structuredData = {
     "@context": "https://schema.org",
@@ -18,7 +16,7 @@ export default function CourseLandingSchema({ locale, name, description, path })
       "@type": "Offer",
       price: "5999",
       priceCurrency: "THB",
-      url: courseRegistrationUrls.signup
+      url: `https://www.djai.academy${path}#pricing`
     }
   };
 

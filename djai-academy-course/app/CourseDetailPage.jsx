@@ -10,24 +10,23 @@ import {
 } from "lucide-react";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
-import CourseRegistrationLink from "./CourseRegistrationLink";
-import { courseRegistrationUrls } from "./lib/courseRegistration";
+import CourseContactLink from "./CourseContactLink";
 
 const content = {
   th: {
     languageSwitch: "https://www.djai.academy/course/detail/en/",
     hero: {
-      pill: "22 สิงหาคม 2026 | 09:30 - 16:00 น.",
+      pill: "ติดต่อเราเพื่อสอบถามรอบเรียนถัดไป",
       eyebrow: "AI Masterclass แบบลงมือทำเต็มวัน",
       title: "หลักสูตร ตารางเรียน และผลลัพธ์ของโปรเจกต์",
       copy: "ดูหลักสูตร ตารางเรียนเต็มวัน และผลลัพธ์ของโปรเจกต์ก่อนจอง จากนั้นเรียนกระบวนการเปลี่ยนไอเดียเป็นเว็บไซต์ แอป ระบบอัตโนมัติ หรือ digital product ด้วย AI",
       schedule: "ดูตารางกิจกรรม",
-      book: "จองตอนนี้"
+      book: "สอบถามรอบเรียนถัดไป"
     },
     schedule: {
       eyebrow: "กำหนดการ Workshop",
       title: "หนึ่งวันเต็มสำหรับการเรียน สร้าง และเชื่อมต่อ",
-      copy: "ตั้งแต่การเตรียมตัวช่วงเช้าจนถึงการแลกเปลี่ยนไอเดียกับผู้สร้างคนอื่นในช่วงท้ายวัน",
+      copy: "ตัวอย่างกำหนดการเรียนหนึ่งวัน โปรดติดต่อเราเพื่อยืนยันวันและเวลาของรอบเรียนถัดไป",
       items: [
         {
           phase: "เปิดประตูและ Morning Briefing",
@@ -129,26 +128,26 @@ const content = {
     cta: {
       eyebrow: "Workshop รอบถัดไป",
       title: "พร้อมเปลี่ยนไอเดียของคุณให้เป็นของจริงหรือยัง?",
-      copy: "22 สิงหาคม 2026 เวลา 09:30 - 16:00 น. ที่ Siamese Cat Learning Center ที่นั่งมีจำนวนจำกัดเพื่อให้ผู้สอนได้ดูแลทุกโปรเจกต์อย่างทั่วถึง",
+      copy: "ติดต่อเราเพื่อสอบถามวันและเวลาเรียนรอบถัดไปที่ Siamese Cat Learning Center ก่อนยืนยันการสมัคร",
       price: "5,999 บาทต่อท่าน",
-      book: "จองตอนนี้"
+      book: "สอบถามรอบเรียนถัดไป"
     },
     top: "กลับขึ้นด้านบน"
   },
   en: {
     languageSwitch: "https://www.djai.academy/course/detail/",
     hero: {
-      pill: "22 August 2026 | 09:30 AM - 04:00 PM",
+      pill: "Contact us for the next lesson",
       eyebrow: "One-Day Hands-On AI Masterclass",
       title: "Curriculum, Schedule, and Project Outcome",
       copy: "See the curriculum, full-day schedule, and project outcome before reserving, then follow the process from an idea to a website, application, automation, or digital product using AI.",
       schedule: "View Schedule",
-      book: "Book Now"
+      book: "Contact Us for the Next Lesson"
     },
     schedule: {
       eyebrow: "Workshop Itinerary",
       title: "One focused day to learn, build, and connect",
-      copy: "Move from a calm morning setup to practical implementation, then finish the day by sharing ideas with other builders.",
+      copy: "This is an example one-day itinerary. Contact us to confirm the next lesson date and timings.",
       items: [
         {
           phase: "Doors Open & Morning Briefing",
@@ -250,9 +249,9 @@ const content = {
     cta: {
       eyebrow: "Upcoming Workshop",
       title: "Ready to turn your idea into something real?",
-      copy: "22 August 2026, 09:30 AM - 04:00 PM at Siamese Cat Learning Center. Seats are limited so every project receives practical guidance.",
+      copy: "Contact us for the next lesson date and time at Siamese Cat Learning Center before confirming enrollment.",
       price: "THB 5,999 per person",
-      book: "Book Now"
+      book: "Contact Us for the Next Lesson"
     },
     top: "Back to top"
   }
@@ -275,41 +274,10 @@ export default function CourseDetailPage({ locale = "th" }) {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "Event",
-        name: "DJAI Academy AI Masterclass: From Idea to Live Product",
-        startDate: "2026-08-22T09:30:00+07:00",
-        endDate: "2026-08-22T16:00:00+07:00",
-        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-        eventStatus: "https://schema.org/EventScheduled",
-        location: {
-          "@type": "Place",
-          name: "Siamese Cat Learning Center",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "46/27 Bangna-Trad Road, Bang Kaeo",
-            addressLocality: "Bang Phli",
-            addressRegion: "Samut Prakan",
-            postalCode: "10540",
-            addressCountry: "TH"
-          }
-        },
-        offers: {
-          "@type": "Offer",
-          price: "5999",
-          priceCurrency: "THB",
-          availability: "https://schema.org/LimitedAvailability",
-          url: courseRegistrationUrls.signup
-        },
-        organizer: {
-          "@type": "Organization",
-          name: "DJAI Academy",
-          url: "https://www.djai.academy/"
-        }
-      },
-      {
         "@type": "Course",
         name: "From Idea to Live Product",
         description: copy.curriculum.copy,
+        offers: { "@type": "Offer", price: "5999", priceCurrency: "THB", url: "mailto:contact@djai.academy" },
         provider: {
           "@type": "Organization",
           name: "DJAI Academy",
@@ -342,21 +310,14 @@ export default function CourseDetailPage({ locale = "th" }) {
           <h1>{copy.hero.title}</h1>
           <p>{copy.hero.copy}</p>
           <div className="hero-actions">
-            <CourseRegistrationLink>
+            <CourseContactLink>
               {copy.hero.book} <ArrowRight size={18} />
-            </CourseRegistrationLink>
+            </CourseContactLink>
             <a className="button button-ghost" href="#schedule">
               {copy.hero.schedule}
             </a>
           </div>
-          <p className="account-entry-note">
-            {language === "en"
-              ? "A free DJAI School account or higher is required. "
-              : "ต้องมีบัญชี DJAI School ฟรีหรือแพ็กเกจสูงกว่า "}
-            <a href={courseRegistrationUrls.login}>
-              {language === "en" ? "Already have an account? Sign in" : "มีบัญชีแล้ว? เข้าสู่ระบบ"}
-            </a>
-          </p>
+          <p className="account-entry-note">{language === "en" ? "Contact us for the next lesson date and details before enrolling." : "ติดต่อเราเพื่อสอบถามวันเรียนรอบถัดไปและรายละเอียดก่อนสมัคร"}</p>
         </div>
       </section>
 
@@ -442,12 +403,10 @@ export default function CourseDetailPage({ locale = "th" }) {
         </div>
         <div className="detail-cta-action">
           <strong>{copy.cta.price}</strong>
-          <CourseRegistrationLink>
+          <CourseContactLink>
             {copy.cta.book} <ArrowRight size={18} />
-          </CourseRegistrationLink>
-          <a className="detail-account-login" href={courseRegistrationUrls.login}>
-            {language === "en" ? "Already have an account? Sign in" : "มีบัญชีแล้ว? เข้าสู่ระบบ"}
-          </a>
+          </CourseContactLink>
+
         </div>
       </section>
 

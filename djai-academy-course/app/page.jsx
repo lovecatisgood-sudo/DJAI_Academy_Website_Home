@@ -15,9 +15,8 @@ import {
 } from "lucide-react";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
-import CourseRegistrationLink from "./CourseRegistrationLink";
+import CourseContactLink from "./CourseContactLink";
 import CourseLandingSchema from "./CourseLandingSchema";
-import { courseRegistrationUrls } from "./lib/courseRegistration";
 const detailHref = "https://www.djai.academy/course/detail/";
 const mapHref =
   "https://www.google.com/maps/search/?api=1&query=House%2C%2046%2F27%20Bangna-Trad%20Road%2C%20Bang%20Kaeo%2C%20Bang%20Phli%20District%2C%20Samut%20Prakan%2010540";
@@ -85,11 +84,11 @@ const faqs = [
   },
   {
     q: "Workshop หนึ่งวันหรือสี่วัน?",
-    a: "Workshop นี้จัดแบบเข้มข้น 1 วัน ในวันที่ 22 สิงหาคม 2026 เวลา 09:30 ถึง 16:00 น. พร้อมการเรียนและลงมือสร้างจริงตลอดวัน"
+    a: "Workshop นี้จัดแบบเข้มข้น 1 วัน พร้อมการเรียนและลงมือสร้างจริงตลอดวัน ติดต่อเราเพื่อสอบถามวันและเวลาของรอบเรียนถัดไป"
   },
   {
-    q: "จองที่นั่งอย่างไร?",
-    a: "สร้างบัญชี DJAI School ฟรีหรือเข้าสู่ระบบด้วยบัญชีที่มีอยู่ จากนั้นระบบจะพาคุณกลับไปกรอกข้อมูล ชำระเงินอย่างปลอดภัย และยืนยันที่นั่งสำหรับคลาสออฟไลน์"
+    q: "สอบถามรอบเรียนถัดไปอย่างไร?",
+    a: "ส่งอีเมลถึง contact@djai.academy เพื่อสอบถามวันเรียนรอบถัดไป เวลา และรายละเอียดการสมัคร ก่อนยืนยันการเข้าร่วม"
   }
 ];
 
@@ -128,30 +127,27 @@ export default function Home() {
           </h1>
           <p>
             ประเมินว่า workshop แบบลงมือทำนี้เหมาะกับคุณหรือไม่ แล้วดูผลลัพธ์ ราคา
-            สถานที่ และขั้นตอนจองที่นั่งก่อนสร้าง digital product ด้วย AI และ no-code
+            สถานที่ และวิธีสอบถามรอบเรียนถัดไปก่อนสร้าง digital product ด้วย AI และ no-code
           </p>
 
           <div className="event-strip">
             <span className="pulse-dot" />
             <strong>Workshop รอบถัดไป:</strong>
-            <span>22 สิงหาคม 2026 | 09:30 - 16:00 น.</span>
-            <em>ที่นั่งจำกัด</em>
+            <span>ติดต่อเราเพื่อสอบถามรอบเรียนถัดไป</span>
+            <em>สอบถามรายละเอียด</em>
             <ChevronRight size={16} />
           </div>
 
           <div className="hero-actions">
-            <CourseRegistrationLink>
-              สร้างบัญชีฟรีและจองที่นั่ง <ArrowRight size={18} />
-            </CourseRegistrationLink>
+            <CourseContactLink>
+              สอบถามรอบเรียนถัดไป <ArrowRight size={18} />
+            </CourseContactLink>
             <a className="button button-ghost" href={detailHref}>
               ดูรายละเอียดคอร์ส <ArrowUpRight size={18} />
             </a>
           </div>
 
-          <p className="account-entry-note">
-            ต้องมีบัญชี DJAI School ฟรีหรือแพ็กเกจสูงกว่า ·{" "}
-            <a href={courseRegistrationUrls.login}>มีบัญชีแล้ว? เข้าสู่ระบบ</a>
-          </p>
+          <p className="account-entry-note">ติดต่อเราเพื่อสอบถามวันเรียนรอบถัดไปและรายละเอียดก่อนสมัคร</p>
 
           <div className="hero-metrics" aria-label="จุดเด่นของ workshop">
             <div>
@@ -406,11 +402,11 @@ export default function Home() {
             <div className="info-grid">
               <div>
                 <span>วันที่</span>
-                <strong>22 สิงหาคม 2026</strong>
+                <strong>ติดต่อเราเพื่อสอบถามวันเรียน</strong>
               </div>
               <div>
                 <span>เวลา</span>
-                <strong>09:30 AM - 04:00 PM</strong>
+                <strong>ยืนยันเวลาเมื่อสอบถาม</strong>
               </div>
               <div>
                 <span>สถานที่</span>
@@ -431,18 +427,18 @@ export default function Home() {
               <a className="button button-map" href={mapHref} target="_blank" rel="noreferrer">
                 ดู Google Map <MapPin size={18} />
               </a>
-              <CourseRegistrationLink>
-                Reserve Your Seat
-              </CourseRegistrationLink>
+              <CourseContactLink>
+                สอบถามรอบเรียนถัดไป
+              </CourseContactLink>
             </div>
           </div>
 
           <aside className="date-tile" aria-label="วันที่ workshop">
             <div>
-              <strong>22</strong>
-              <span>สิงหาคม</span>
+              <strong>สอบถาม</strong>
+              <span>รอบเรียนถัดไป</span>
             </div>
-            <p>ที่นั่งมีจำนวนจำกัด</p>
+            <p>ติดต่อเราเพื่อสอบถามรายละเอียด</p>
           </aside>
         </div>
 
@@ -453,13 +449,10 @@ export default function Home() {
               <small>THB</small> 5,999 <del>8,999</del>
             </h3>
             <p>ชำระครั้งเดียวต่อท่าน รวมสิทธิ์เข้าร่วม workshop เต็มรูปแบบ</p>
-            <CourseRegistrationLink>
-              Reserve Your Seat <ArrowRight size={18} />
-            </CourseRegistrationLink>
-            <small>
-              ต้องมีบัญชี DJAI School ·{" "}
-              <a href={courseRegistrationUrls.login}>เข้าสู่ระบบด้วยบัญชีที่มีอยู่</a>
-            </small>
+            <CourseContactLink>
+              สอบถามรอบเรียนถัดไป <ArrowRight size={18} />
+            </CourseContactLink>
+
           </article>
 
           <article className="included-card">
