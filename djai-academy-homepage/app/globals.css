@@ -1798,12 +1798,16 @@ pre {
 
 .article-shell {
   display: grid;
+  /* Wide tables, images and code must not set the width of the article. */
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   gap: 38px;
   padding-top: 46px;
 }
 
 .article-header {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 
@@ -2077,6 +2081,7 @@ pre {
 
 .article-content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   width: min(820px, 100%);
   color: #233d60;
@@ -3357,6 +3362,10 @@ pre {
 
   .nav.is-open {
     display: flex;
+    max-height: calc(100vh - 104px);
+    max-height: calc(100dvh - 104px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
   }
 
   .nav > a:not(.nav-subscribe),
@@ -3425,7 +3434,6 @@ pre {
   .split-section,
   .vibe-section,
   .newsletter-card,
-  .development-hero,
   .development-cta,
   .service-cta,
   .service-related,
@@ -3442,6 +3450,11 @@ pre {
 
   .partner-business-grid {
     grid-template-columns: 1fr;
+  }
+
+  .development-hero {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-wrap: anywhere;
   }
 
   .hero {
@@ -3709,6 +3722,12 @@ pre {
   .service-model-grid article,
   .service-cta {
     padding: 22px;
+  }
+
+  .development-hero h1,
+  .article-header h1 {
+    font-size: min(3.35rem, 13.5vw);
+    line-height: 1.06;
   }
 
   .development-proof-card {
