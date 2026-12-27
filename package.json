@@ -39,6 +39,6 @@
     "test:transcription-fallback": "node --test tests/transcription-fallback.test.mjs"
   },
   "dependencies": {
-    "nodemailer": "^9.0.3"
+    "nodemailer": "^10.6.11"
   }
 }
