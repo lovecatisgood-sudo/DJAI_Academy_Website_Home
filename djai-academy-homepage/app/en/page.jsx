@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
+import { djayBotPage } from "../lib/djayBot";
+import DjayBotDemo from "../components/DjayBotDemo";
 import { schoolUrlFor } from "../lib/i18n";
 
 const links = {
@@ -62,6 +64,8 @@ const toolCards = [
   "Working product experiments"
 ];
 
+const djayBot = djayBotPage("en", "home");
+
 export default function Home() {
   const [pointer, setPointer] = useState({ x: 52, y: 48 });
   const heroStyle = useMemo(
@@ -76,7 +80,7 @@ export default function Home() {
 
   return (
     <>
-      <SiteHeader locale="en" currentRoute="home" />
+      <SiteHeader locale="en" currentRoute="home" djayBot={djayBot} />
       <main id="top">
         <section
           className="hero"
@@ -133,6 +137,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <DjayBotDemo page={djayBot} />
 
         <section className="quick-routes" aria-label="Main DJAI routes">
           {routes.map((route) => (

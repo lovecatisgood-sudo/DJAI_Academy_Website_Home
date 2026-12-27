@@ -1,0 +1,99 @@
+.link {
+  display: inline-block;
+  width: fit-content;
+  align-self: end;
+  font-size: .96rem;
+  line-height: 1.55;
+  color: #0954b7;
+  font-weight: 750;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.link:hover {
+  color: #043574;
+}
+
+.service {
+  padding-top: 16px;
+  border-top: 1px solid #d5e3f4;
+  align-self: end;
+}
+
+.service p {
+  margin: 6px 0 10px;
+  font-size: .94rem;
+}
+
+.product, .lesson {
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.product {
+  display: flex;
+  align-items: center;
+  gap: clamp(24px, 4vw, 52px);
+  margin: 24px auto 0;
+  max-width: 1180px;
+  background: linear-gradient(112deg, var(--ink), #0b3261);
+  color: white;
+}
+
+.product small, .lesson small {
+  font-weight: 800;
+  color: #86edf8;
+}
+
+.product h2, .lesson h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  line-height: 1.25;
+  letter-spacing: normal;
+  margin: 6px 0 10px;
+}
+
+.product p, .lesson p {
+  margin: 0;
+  color: #d3e4fa;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.button {
+  flex-shrink: 0;
+  font-size: .94rem;
+  font-weight: 750;
+  background: #83f0fa;
+  color: var(--ink);
+  border-radius: 8px;
+  padding: 13px 18px;
+}
+
+.button:hover {
+  background: white;
+}
+
+.lesson {
+  width: min(820px, 100%);
+  background: white;
+  border: 1px solid #d0e2f7;
+  border-inline-start: 4px solid #1657d1;
+}
+
+.lesson small {
+  color: #1657d1;
+}
+
+.lesson p {
+  color: #314d70;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 880px) {
+  .product {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+  }
+}

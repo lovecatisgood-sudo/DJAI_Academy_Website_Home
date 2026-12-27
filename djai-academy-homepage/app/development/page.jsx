@@ -1,5 +1,7 @@
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
+import { djayBotPage } from "../lib/djayBot";
+import { DjayBotInstallation } from "../components/DjayBotRecommendations";
 import TrackedLink from "../components/TrackedLink";
 
 export const metadata = {
@@ -32,6 +34,7 @@ const capabilityGroups = [
     text: "พัฒนาโปรดักต์สำหรับลูกค้าหรือทีมภายใน ตั้งแต่ web application และ mobile app ไปจนถึง SaaS, portal และระบบที่ต้องมีผู้ใช้หลายบทบาท"
   },
   {
+    showDjayBot: true,
     title: "AI และ Automation",
     text: "ลดงานซ้ำหรือทำให้ข้อมูลค้นหาและใช้งานได้ง่ายขึ้นด้วย workflow automation, AI assistant, chatbot, voice bot หรือ RAG ที่เชื่อมกับแหล่งข้อมูลที่กำหนด"
   },
@@ -98,6 +101,8 @@ const structuredData = {
   }
 };
 
+const djayBot = djayBotPage("th", "development");
+
 export default function ThaiDevelopmentPage() {
   const enquiryEvent = {
     source_path: "/development/",
@@ -109,7 +114,7 @@ export default function ThaiDevelopmentPage() {
 
   return (
     <>
-      <SiteHeader locale="th" currentRoute="development" />
+      <SiteHeader locale="th" currentRoute="development" djayBot={djayBot} />
       <main className="development-page">
         <script
           type="application/ld+json"
@@ -160,6 +165,7 @@ export default function ThaiDevelopmentPage() {
               <article className="development-capability-card" key={group.title}>
                 <h3>{group.title}</h3>
                 <p>{group.text}</p>
+                {group.showDjayBot && <DjayBotInstallation page={djayBot} />}
               </article>
             ))}
           </div>

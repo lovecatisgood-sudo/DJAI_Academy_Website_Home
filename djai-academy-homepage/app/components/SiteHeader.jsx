@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import DjayBotLink from "./DjayBotLink";
 import { schoolUrlFor, urlFor } from "../lib/i18n";
 import { headerStateFor } from "../lib/header-navigation";
 
@@ -105,7 +106,7 @@ function DevelopmentDropdown({ active, copy, locale }) {
   );
 }
 
-export default function SiteHeader({ locale = "en", currentRoute = "home", languageHref, languageHrefs }) {
+export default function SiteHeader({ locale = "en", currentRoute = "home", languageHref, languageHrefs, djayBot }) {
   const [open, setOpen] = useState(false);
   const copy = navCopy[locale] || navCopy.en;
   const { activeItem, currentLanguage, languageOptions } = headerStateFor({
@@ -120,6 +121,12 @@ export default function SiteHeader({ locale = "en", currentRoute = "home", langu
       <a className="brand" href={urlFor("home", locale)} aria-label={copy.brandLabel}>
         <Image src="/djai-logo-small.webp" alt={copy.brandLabel} width={180} height={97} loading="eager" />
       </a>
+
+      {djayBot && (
+        <DjayBotLink page={djayBot} to="overview" className="djay-mobile">
+          DJay Bot <span aria-hidden="true">↗</span>
+        </DjayBotLink>
+      )}
 
       <button
         className="menu-button"
@@ -145,6 +152,11 @@ export default function SiteHeader({ locale = "en", currentRoute = "home", langu
         <a href={urlFor("tools", locale)} aria-current={activeItem === "tools" ? "page" : undefined}>
           {copy.tools}
         </a>
+        {djayBot && (
+          <DjayBotLink page={djayBot} to="overview" className="djay-desktop">
+            DJay Bot <span aria-hidden="true">↗</span>
+          </DjayBotLink>
+        )}
         <a href="/Cam_PDF_Scan_Signer_QR-Gen/" aria-current={activeItem === "camPdf" ? "page" : undefined}>
           {copy.camPdf}
         </a>

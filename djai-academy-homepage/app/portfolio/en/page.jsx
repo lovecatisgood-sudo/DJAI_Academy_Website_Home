@@ -1,5 +1,7 @@
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
+import { djayBotPage } from "../../lib/djayBot";
+import { DjayBotPortfolio } from "../../components/DjayBotRecommendations";
 
 export const metadata = {
   title: "DJAI Portfolio | Websites, Games and Web3 Product Work",
@@ -273,10 +275,12 @@ function ProjectCard({ project }) {
   );
 }
 
+const djayBot = djayBotPage("en", "portfolio");
+
 export default function PortfolioPage() {
   return (
     <>
-      <SiteHeader locale="en" currentRoute="portfolio" />
+      <SiteHeader locale="en" currentRoute="portfolio" djayBot={djayBot} />
       <main className="portfolio-page">
         <script
           type="application/ld+json"
@@ -315,6 +319,8 @@ export default function PortfolioPage() {
             <span>client-authorized showcase</span>
           </div>
         </section>
+
+        <DjayBotPortfolio page={djayBot} />
 
         <nav className="portfolio-category-nav" aria-label="Portfolio categories">
           {categories.map((category) => (

@@ -1,5 +1,7 @@
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
+import { djayBotPage } from "../lib/djayBot";
+import { DjayBotPortfolio } from "../components/DjayBotRecommendations";
 
 export const metadata = {
   title: "ผลงาน DJAI | เว็บไซต์ เกม Web3 และซอฟต์แวร์ธุรกิจ",
@@ -273,10 +275,12 @@ function ProjectCard({ project }) {
   );
 }
 
+const djayBot = djayBotPage("th", "portfolio");
+
 export default function ThaiPortfolioPage() {
   return (
     <>
-      <SiteHeader locale="th" currentRoute="portfolio" />
+      <SiteHeader locale="th" currentRoute="portfolio" djayBot={djayBot} />
       <main className="portfolio-page">
         <script
           type="application/ld+json"
@@ -314,6 +318,8 @@ export default function ThaiPortfolioPage() {
             <span>แสดงเฉพาะงานที่ได้รับอนุญาต</span>
           </div>
         </section>
+
+        <DjayBotPortfolio page={djayBot} />
 
         <nav className="portfolio-category-nav" aria-label="Portfolio categories">
           {categories.map((category) => (

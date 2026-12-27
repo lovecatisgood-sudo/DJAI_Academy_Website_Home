@@ -99,6 +99,16 @@ textarea {
   white-space: nowrap;
 }
 
+.djay-mobile {
+  display: none;
+}
+
+.nav .djay-desktop,
+.djay-mobile {
+  color: #80eefe;
+  opacity: 1;
+}
+
 .nav a,
 .nav-subscribe,
 .language-switch {
@@ -3339,6 +3349,22 @@ pre {
     padding: 5px 12px;
   }
 
+  .nav .djay-desktop {
+    display: none;
+  }
+
+  .djay-mobile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    margin-left: auto;
+    gap: 4px;
+    white-space: nowrap;
+    font-size: .88rem;
+    font-weight: 750;
+  }
+
   .menu-button {
     display: block;
   }
@@ -3534,6 +3560,14 @@ pre {
 
   .brand {
     width: 110px;
+  }
+
+  .site-header:has(.djay-mobile) {
+    gap: 8px;
+  }
+
+  .site-header:has(.djay-mobile) .brand {
+    width: min(26vw, 110px);
   }
 
   .hero {
