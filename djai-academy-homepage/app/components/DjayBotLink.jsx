@@ -1,14 +1,14 @@
 "use client";
 
 import { djayBotHref } from "../lib/djayBot";
+import { canTrackClick } from "../lib/analyticsConsent";
 import { trackSeoEvent } from "../lib/seoAnalytics";
 
 export default function DjayBotLink({ page, to, className, children }) {
   const href = djayBotHref(page.locale, to);
 
   function trackClick() {
-    // ConsentManager loads Analytics only after opt-in. Never queue earlier clicks.
-    if (!document.getElementById("djai-google-analytics")) return;
+    if (!canTrackClick()) return;
     trackSeoEvent("cta_click", {
       source_path: page.source,
       locale: page.locale,

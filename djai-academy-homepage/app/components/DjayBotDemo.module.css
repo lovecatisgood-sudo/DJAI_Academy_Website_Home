@@ -67,6 +67,12 @@
   font-weight: 700;
 }
 
+.actions > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .pitch .trial {
   display: inline-flex;
   align-items: center;
@@ -93,7 +99,9 @@
 }
 
 .pitch small a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   margin-inline-start: 4px;
 }
 
@@ -197,6 +205,12 @@
 
 .options legend {
   padding: 0;
+}
+
+@media (scripting: none) {
+  .options {
+    display: none;
+  }
 }
 
 .options button {

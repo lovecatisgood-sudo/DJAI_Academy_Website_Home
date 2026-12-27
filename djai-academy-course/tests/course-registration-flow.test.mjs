@@ -40,6 +40,15 @@ test("undated course enquiries use contact rather than asking for payment", asyn
   }
 });
 
+test("Chinese promotion links land on the section that contains the price", async () => {
+  const page = await source("ChineseCoursePage.jsx");
+  const header = await source("SiteHeader.jsx");
+  for (const segment of ["zh-cn", "zh-tw"]) {
+    assert.ok(header.includes(`/course/${segment}/#pricing`));
+  }
+  assert.match(page, /<section[^>]+id="pricing"[^>]*>\s*<div><span>\{content\.pricingTitle\}/);
+});
+
 test("Chinese course routes are complete and independently localized", async () => {
   const [zhCn, zhTw] = await Promise.all([
     import("../app/course-content.zh-CN.js"),

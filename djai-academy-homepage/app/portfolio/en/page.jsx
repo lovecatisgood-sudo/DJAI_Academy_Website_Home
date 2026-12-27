@@ -68,7 +68,6 @@ const categories = [
       {
         name: "KuSolution Roof Landing Page",
         image: "/portfolio/optimized/websites/Kusolution.webp",
-        href: "https://roof.kusolutions.co/",
         description:
           "A renovation landing page built around roof-leak assessment, damage analysis, and a direct lead-generation path for service inquiries.",
         services: ["Landing page", "Lead generation", "Inspection workflow"]

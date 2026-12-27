@@ -9,7 +9,7 @@ const copy = {
   en: {
     headline: "Your shop is closed.",
     highlight: "A customer wants to book.",
-    summary: "DJay Bot answers from your price list, asks what time works and leaves the booking request for your team to confirm.",
+    summary: "DJay Bot is an AI chatbot for your website. It uses your price list to answer questions and takes booking requests for your team to confirm.",
     trial: "Try website chat free",
     examples: "See more examples",
     terms: "7 days · 260 credits · Card verification required",
@@ -47,7 +47,7 @@ const copy = {
   th: {
     headline: "ร้านปิดแล้ว",
     highlight: "ลูกค้าทักมาจองคิว",
-    summary: "DJay Bot ตอบราคาจากข้อมูลของร้าน ถามเวลาที่ลูกค้าสะดวก แล้วส่งคำขอจองให้ทีมยืนยัน",
+    summary: "DJay Bot คือแชตบอต AI บนเว็บไซต์ของคุณ ตอบราคาจากข้อมูลของร้าน ถามเวลาที่ลูกค้าสะดวก แล้วส่งคำขอจองให้ทีมยืนยัน",
     trial: "ลองแชตบนเว็บฟรี",
     examples: "ดูตัวอย่างธุรกิจอื่น",
     terms: "7 วัน · 260 เครดิต · ต้องยืนยันบัตร",

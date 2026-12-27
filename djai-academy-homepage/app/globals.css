@@ -19,6 +19,17 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Keep keyboard focus clear of the fixed header. */
+main :focus-visible {
+  scroll-margin-top: 100px;
+}
+
 body {
   margin: 0;
   color: var(--ink);
@@ -251,6 +262,7 @@ textarea {
 }
 
 .nav a:focus-visible,
+.djay-mobile:focus-visible,
 .language-switch:focus-visible,
 .menu-button:focus-visible {
   outline: 2px solid var(--cyan);
@@ -285,7 +297,8 @@ textarea {
 .menu-button {
   display: none;
   width: 44px;
-  height: 40px;
+  height: 44px;
+  cursor: pointer;
   place-items: center;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -3451,6 +3464,25 @@ pre {
     min-width: 0;
     margin-top: 6px;
     box-shadow: none;
+  }
+
+  /* Keep the same destinations in the document flow without JavaScript. */
+  @media (scripting: none) {
+    .site-header {
+      position: relative;
+      flex-wrap: wrap;
+      background: var(--ink);
+    }
+
+    .menu-button {
+      display: none;
+    }
+
+    .nav {
+      position: static;
+      display: flex;
+      width: 100%;
+    }
   }
 }
 

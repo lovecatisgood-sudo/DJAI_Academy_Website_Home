@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { djayBotHref, djayBotPage } from "../app/lib/djayBot.js";
+import { canTrackClick, removeAnalyticsCookies, saveConsent, STORAGE_KEY } from "../app/lib/analyticsConsent.js";
 
 const bot = "https://djaybot.djai.academy";
 const sources = {
@@ -51,4 +52,51 @@ test("other Academy locales have no pilot placements", () => {
       assert.equal(djayBotPage(locale, route), null);
     }
   }
+});
+
+test("a loaded analytics script cannot override expiry, withdrawal or a cleared choice", () => {
+  const values = new Map();
+  const tab = {
+    localStorage: {
+      setItem: (key, value) => values.set(key, value),
+      getItem: key => values.get(key)
+    },
+    document: { getElementById: () => null }
+  };
+  assert.equal(canTrackClick(tab), false);
+  const consent = saveConsent(true, tab);
+  assert.equal(canTrackClick(tab), false);
+  tab.document.getElementById = id => id === "djai-google-analytics";
+  assert.equal(canTrackClick(tab), true);
+  saveConsent(false, tab);
+  assert.equal(canTrackClick(tab), false);
+  for (const override of [{ savedAt: 0 }, { savedAt: Date.now() + 60000 }, { version: 0 }, { analytics: "true" }]) {
+    values.set(STORAGE_KEY, JSON.stringify({ ...consent, ...override }));
+    assert.equal(canTrackClick(tab), false);
+  }
+  values.set(STORAGE_KEY, "{");
+  assert.equal(canTrackClick(tab), false);
+  values.clear();
+  assert.equal(canTrackClick(tab), false);
+});
+
+test("blocked browser storage leaves analytics off and the consent choice usable", () => {
+  const blocked = { get localStorage() { throw new Error("Unavailable"); } };
+  assert.equal(canTrackClick(blocked), false);
+  for (const requested of [true, false]) {
+    assert.equal(saveConsent(requested, blocked).analytics, false);
+    assert.equal(saveConsent(requested, blocked).advertising, false);
+  }
+});
+
+test("rejecting analytics still works when the browser denies cookie access", () => {
+  const blocked = { get cookie() { throw new Error("Unavailable"); } };
+  assert.doesNotThrow(() => removeAnalyticsCookies(blocked));
+  const writes = [];
+  removeAnalyticsCookies({
+    get cookie() { return "_ga=1; _ga_123=2; language=th"; },
+    set cookie(value) { writes.push(value); }
+  });
+  assert.equal(writes.length, 4);
+  assert.ok(writes.every(value => value.startsWith("_ga") && value.includes("Max-Age=0")));
 });
