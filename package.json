@@ -27,7 +27,7 @@
     "test:seo-program": "node --test tests/seo-program-contract.test.js tests/english-tool-search-contract.test.js tests/english-tool-metadata-opportunities.test.js tests/thai-tool-search-contract.test.js tests/thai-tool-metadata-opportunities.test.js",
     "test:seo-coverage": "node --test tests/keyword-ownership-coverage.test.js",
     "test:site-architecture": "node --test tests/site-architecture-contract.test.js djai-academy-homepage/tests/tool-hub-taxonomy.test.mjs && node scripts/seo/validate-site-architecture.mjs",
-    "test:navigation": "node --test djai-academy-homepage/tests/header-navigation-state.test.mjs djai-academy-homepage/tests/navigation-architecture.test.mjs djai-academy-homepage/tests/homepage-conversion-hierarchy.test.mjs",
+    "test:navigation": "node --test djai-academy-homepage/tests/header-navigation-state.test.mjs djai-academy-homepage/tests/navigation-architecture.test.mjs djai-academy-homepage/tests/homepage-conversion-hierarchy.test.mjs djai-academy-homepage/tests/djay-bot.test.mjs",
     "test:supervisor": "node --test tests/service-supervisor.test.js tests/in-process-service.test.js",
     "test:adsense-readiness": "node --experimental-strip-types --test tests/adsense-readiness.test.mjs djai-web-promo-voice/tests/analytics-consent.test.mjs",
     "audit:adsense": "node scripts/audit-adsense-readiness.mjs",
@@ -39,6 +39,6 @@
     "test:transcription-fallback": "node --test tests/transcription-fallback.test.mjs"
   },
   "dependencies": {
-    "nodemailer": "^9.0.3"
+    "nodemailer": "^10.6.11"
   }
 }

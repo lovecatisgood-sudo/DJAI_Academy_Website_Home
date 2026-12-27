@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import SiteFooter from "../../../components/SiteFooter";
 import SiteHeader from "../../../components/SiteHeader";
+import { djayBotPage } from "../../../lib/djayBot";
+import { DjayBotSkillExample } from "../../../components/DjayBotRecommendations";
 import AdSenseAd from "../../../components/AdSenseAd";
 import ShareButtons from "../../../components/ShareButtons";
 import BlogMarkdown from "../../../components/blog/BlogMarkdown";
@@ -115,12 +117,14 @@ export default async function BlogPostPage({ params }) {
     mainEntityOfPage: `https://www.djai.academy/blog/en/${post.slug}/`
   };
   const journey = getBlogJourney(post, "en");
+  const djayBot = djayBotPage("en", "blog", post.slug);
 
   return (
     <>
       <SiteHeader
         locale="en"
         currentRoute="blog"
+        djayBot={djayBot}
         languageHref={post.alternateSlugs?.th ? `/blog/${post.alternateSlugs.th}/` : "/blog/"}
       />
       <main className="article-page">
@@ -150,6 +154,8 @@ export default async function BlogPostPage({ params }) {
           {hasTutorialEvidence ? <ToolTutorialEvidence slug={post.slug} locale="en" /> : null}
 
           <div className="article-content"><BlogMarkdown content={post.content} /></div>
+
+          {djayBot && <DjayBotSkillExample page={djayBot} />}
 
           <AdSenseAd label="Article advertisement" variant="inArticle" />
 

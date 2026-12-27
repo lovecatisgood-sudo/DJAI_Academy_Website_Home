@@ -1,5 +1,7 @@
 import SiteFooter from "../components/SiteFooter";
 import SiteHeader from "../components/SiteHeader";
+import { djayBotPage } from "../lib/djayBot";
+import { DjayBotService } from "../components/DjayBotRecommendations";
 import TrackedLink from "../components/TrackedLink";
 
 export const metadata = {
@@ -46,6 +48,7 @@ const services = [
     nextAction: "คุยโจทย์ Mobile App"
   },
   {
+    showDjayBot: true,
     title: "AI Automation และ Agent",
     problem: "ทีมใช้เวลามากกับงานซ้ำ การส่งต่อข้อมูล หรือคำถามเดิมที่ต้องค้นจากหลายระบบ",
     deliverable: "Workflow automation, assistant, chatbot, voice bot หรือ document flow ที่มีจุดตรวจสอบโดยคน",
@@ -125,6 +128,8 @@ const structuredData = {
     "ตัวช่วยเลือกหมวดบริการพัฒนาซอฟต์แวร์จากปัญหา สิ่งที่มักส่งมอบ และขั้นตอนถัดไปก่อนวาง scope กับ DJAI Development"
 };
 
+const djayBot = djayBotPage("th", "service");
+
 export default function ThaiServicePage() {
   const enquiryEvent = {
     source_path: "/service/",
@@ -137,7 +142,7 @@ export default function ThaiServicePage() {
 
   return (
     <>
-      <SiteHeader locale="th" currentRoute="service" />
+      <SiteHeader locale="th" currentRoute="service" djayBot={djayBot} />
       <main className="service-page">
         <script
           type="application/ld+json"
@@ -196,6 +201,7 @@ export default function ThaiServicePage() {
                 <p><strong>โจทย์:</strong> {service.problem}</p>
                 <p><strong>สิ่งที่มักส่งมอบ:</strong> {service.deliverable}</p>
                 <a href="/development/">{service.nextAction}</a>
+                {service.showDjayBot && <DjayBotService page={djayBot} />}
               </article>
             ))}
           </div>

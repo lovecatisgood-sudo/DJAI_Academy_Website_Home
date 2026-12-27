@@ -7,6 +7,14 @@ const projectDirectory = path.dirname(fileURLToPath(import.meta.url));
 const nextConfig = {
   outputFileTracingRoot: projectDirectory,
   trailingSlash: true,
+  async redirects() {
+    // Old language-switch links pointed to standalone pages that never shipped.
+    return [
+      { source: "/contact-us/", destination: "/#contact", permanent: false },
+      { source: "/contact-us/en/", destination: "/en/#contact", permanent: false },
+      { source: "/contact-us/vi/", destination: "/vi/#contact", permanent: false }
+    ];
+  },
   async headers() {
     const securityHeaders = [
       { key: "X-Content-Type-Options", value: "nosniff" },

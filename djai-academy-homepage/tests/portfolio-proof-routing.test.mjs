@@ -43,3 +43,10 @@ test("Portfolio does not expose the currently broken Siamese Cat Hotel URL", () 
     assert.doesNotMatch(source, /https:\/\/hotel\.siamesecat\.cafe\/?/, `${locale}: broken hotel link remains`);
   }
 });
+
+test("KuSolution stays in the portfolio without sending visitors to the failed HTTPS endpoint", () => {
+  for (const [locale, source] of pages) {
+    assert.match(source, /Kusolution\.webp/, locale);
+    assert.doesNotMatch(source, /roof\.kusolutions\.co/, locale);
+  }
+});

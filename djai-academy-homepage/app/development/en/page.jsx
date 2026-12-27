@@ -1,5 +1,7 @@
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
+import { djayBotPage } from "../../lib/djayBot";
+import { DjayBotInstallation } from "../../components/DjayBotRecommendations";
 import TrackedLink from "../../components/TrackedLink";
 
 export const metadata = {
@@ -32,6 +34,7 @@ const capabilityGroups = [
     text: "Customer-facing and internal products, from web and mobile applications to SaaS platforms, portals, dashboards, and multi-role operational systems."
   },
   {
+    showDjayBot: true,
     title: "AI and Automation",
     text: "Workflows that remove repeated manual steps or make controlled information easier to use through assistants, chatbots, voice systems, document processing, or RAG."
   },
@@ -98,6 +101,8 @@ const structuredData = {
   }
 };
 
+const djayBot = djayBotPage("en", "development");
+
 export default function DevelopmentPage() {
   const enquiryEvent = {
     source_path: "/development/en/",
@@ -109,7 +114,7 @@ export default function DevelopmentPage() {
 
   return (
     <>
-      <SiteHeader locale="en" currentRoute="development" />
+      <SiteHeader locale="en" currentRoute="development" djayBot={djayBot} />
       <main className="development-page">
         <script
           type="application/ld+json"
@@ -162,6 +167,7 @@ export default function DevelopmentPage() {
               <article className="development-capability-card" key={group.title}>
                 <h3>{group.title}</h3>
                 <p>{group.text}</p>
+                {group.showDjayBot && <DjayBotInstallation page={djayBot} />}
               </article>
             ))}
           </div>

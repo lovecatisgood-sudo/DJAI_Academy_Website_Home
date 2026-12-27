@@ -23,6 +23,12 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
   color: var(--text);
@@ -2001,6 +2007,7 @@ blockquote span {
 }
 
 .detail-cta {
+  scroll-margin-top: 96px;
   display: flex;
   align-items: center;
   justify-content: space-between;

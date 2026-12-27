@@ -92,7 +92,7 @@ export default function ChineseCoursePage({ content, detail = false }) {
         </div>
       </section>
 
-      <section className="section detail-cta">
+      <section className="section detail-cta" id="pricing">
         <div><span>{content.pricingTitle}</span><h2>{content.ctaTitle}</h2><p>{content.pricing}</p><p>{content.ctaCopy}</p></div>
         <div className="detail-cta-action">
           <CourseContactLink>{content.cta} <ArrowRight size={18} /></CourseContactLink>

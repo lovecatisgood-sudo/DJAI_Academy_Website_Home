@@ -1,6 +1,8 @@
 import Image from "next/image";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
+import { djayBotPage } from "./lib/djayBot";
+import DjayBotDemo from "./components/DjayBotDemo";
 import { schoolUrlFor } from "./lib/i18n";
 
 export const metadata = {
@@ -68,10 +70,12 @@ const pillars = [
 
 const toolCards = ["เครื่องมือชุมชน", "ตัวช่วยงาน AI", "โปรเจกต์ทดลอง", "ต้นแบบ MVP"];
 
+const djayBot = djayBotPage("th", "home");
+
 export default function ThaiHomePage() {
   return (
     <>
-      <SiteHeader locale="th" currentRoute="home" />
+      <SiteHeader locale="th" currentRoute="home" djayBot={djayBot} />
       <main id="top">
         <section className="hero">
           <div className="hero-grid">
@@ -125,6 +129,8 @@ export default function ThaiHomePage() {
             </div>
           </div>
         </section>
+
+        <DjayBotDemo page={djayBot} />
 
         <section className="quick-routes" aria-label="DJAI routes">
           {routes.map((route) => (

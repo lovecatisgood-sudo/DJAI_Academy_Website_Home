@@ -83,9 +83,9 @@ const paths = {
     th: "/siamese_cat/"
   },
   contact: {
-    en: "/contact-us/en/",
-    th: "/contact-us/",
-    vi: "/contact-us/vi/",
+    en: "/en/#contact",
+    th: "/#contact",
+    vi: "/vi/#contact",
     "zh-CN": "/contact-us/zh-cn/",
     "zh-TW": "/contact-us/zh-tw/"
   },

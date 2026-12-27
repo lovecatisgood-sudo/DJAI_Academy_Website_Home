@@ -2,10 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { consentCopy, privacyPathForLocale } from "../lib/consentCopy";
+import { readStoredConsent, removeAnalyticsCookies, saveConsent, STORAGE_KEY } from "../lib/analyticsConsent";
 
-const STORAGE_KEY = "djai_consent_v1";
-const STORAGE_VERSION = 1;
-const MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000;
 const subscribeToHydration = () => () => {};
 
 const legacyCopy = {
@@ -61,35 +59,6 @@ const legacyCopy = {
 
 const copy = { ...legacyCopy, ...consentCopy };
 
-function consentPayload(analytics) {
-  return {
-    analytics,
-    advertising: false,
-    savedAt: Date.now(),
-    version: STORAGE_VERSION
-  };
-}
-
-function readStoredConsent() {
-  try {
-    const value = JSON.parse(window.localStorage.getItem(STORAGE_KEY));
-    if (
-      value?.version !== STORAGE_VERSION ||
-      typeof value.analytics !== "boolean" ||
-      typeof value.advertising !== "boolean" ||
-      !Number.isFinite(value.savedAt) ||
-      Date.now() - value.savedAt < 0 ||
-      Date.now() - value.savedAt > MAX_AGE_MS
-    ) {
-      window.localStorage.removeItem(STORAGE_KEY);
-      return null;
-    }
-    return value;
-  } catch {
-    return null;
-  }
-}
-
 function updateGoogleConsent({ analytics }) {
   window.dataLayer = window.dataLayer || [];
   window.gtag = window.gtag || function gtag() {
@@ -117,24 +86,12 @@ function loadAnalytics(gaId) {
   window.gtag("config", gaId);
 }
 
-function removeAnalyticsCookies() {
-  const cookieNames = document.cookie
-    .split(";")
-    .map((part) => part.split("=")[0].trim())
-    .filter((name) => name.startsWith("_ga"));
-
-  for (const name of cookieNames) {
-    document.cookie = `${name}=; Max-Age=0; path=/; SameSite=Lax`;
-    document.cookie = `${name}=; Max-Age=0; path=/; domain=.djai.academy; SameSite=Lax`;
-  }
-}
-
 export default function ConsentManager({ gaId, locale = "en" }) {
   const text = copy[locale] || copy.en;
   const hydrated = useSyncExternalStore(subscribeToHydration, () => true, () => false);
   const persistedConsent = useMemo(() => (hydrated ? readStoredConsent() : null), [hydrated]);
-  const [storedConsent, setStoredConsent] = useState(null);
-  const activeConsent = storedConsent || persistedConsent;
+  const [storedConsent, setStoredConsent] = useState();
+  const activeConsent = storedConsent === undefined ? persistedConsent : storedConsent;
   const [visible, setVisible] = useState(null);
   const [customizing, setCustomizing] = useState(false);
   const [analytics, setAnalytics] = useState(false);
@@ -152,6 +109,26 @@ export default function ConsentManager({ gaId, locale = "en" }) {
   }, [activate, activeConsent]);
 
   useEffect(() => {
+    function refresh(event) {
+      if (event.type === "storage" && event.key !== null && event.key !== STORAGE_KEY) return;
+      if (event.type === "pageshow" && !event.persisted) return;
+      const choice = readStoredConsent();
+      if (!choice) updateGoogleConsent({ analytics: false });
+      if (!choice?.analytics) removeAnalyticsCookies();
+      setStoredConsent(choice);
+      setAnalytics(Boolean(choice?.analytics));
+      setVisible(null);
+      setCustomizing(false);
+    }
+    window.addEventListener("storage", refresh);
+    window.addEventListener("pageshow", refresh);
+    return () => {
+      window.removeEventListener("storage", refresh);
+      window.removeEventListener("pageshow", refresh);
+    };
+  }, []);
+
+  useEffect(() => {
     function openSettings() {
       setAnalytics(Boolean(activeConsent?.analytics));
       setCustomizing(true);
@@ -163,20 +140,17 @@ export default function ConsentManager({ gaId, locale = "en" }) {
   }, [activeConsent]);
 
   function save(analyticsAllowed) {
-    const choice = consentPayload(analyticsAllowed);
-    const requiresReload = Boolean(
-      activeConsent &&
-        !analyticsAllowed && activeConsent.analytics
-    );
-
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(choice));
-    if (!analyticsAllowed) removeAnalyticsCookies();
-    activate(choice);
+    const choice = saveConsent(analyticsAllowed);
+    const requiresReload = activeConsent?.analytics && !choice.analytics;
+    if (!choice.analytics) removeAnalyticsCookies();
     setStoredConsent(choice);
     setVisible(false);
     setCustomizing(false);
 
-    if (requiresReload) window.location.reload();
+    if (requiresReload) {
+      updateGoogleConsent(choice);
+      window.location.reload();
+    }
   }
 
   if (!hydrated || visible === false || (visible === null && activeConsent)) return null;

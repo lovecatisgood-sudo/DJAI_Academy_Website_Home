@@ -75,3 +75,16 @@ test("compact header state filters the current locale from explicit Cam PDF alte
     ]
   );
 });
+
+test("Chinese contact pages switch to the existing contact section in each language", async () => {
+  const { headerStateFor } = await loadHeaderNavigation();
+  for (const locale of ["zh-CN", "zh-TW"]) {
+    const { languageOptions } = headerStateFor({ currentRoute: "contact", locale });
+    assert.deepEqual(Object.fromEntries(languageOptions.map(item => [item.locale, item.href])), {
+      th: "/#contact",
+      en: "/en/#contact",
+      vi: "/vi/#contact",
+      ...(locale === "zh-CN" ? { "zh-TW": "/contact-us/zh-tw/" } : { "zh-CN": "/contact-us/zh-cn/" })
+    });
+  }
+});

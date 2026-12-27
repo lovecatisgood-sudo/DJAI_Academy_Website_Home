@@ -1,5 +1,7 @@
 import SiteFooter from "../../components/SiteFooter";
 import SiteHeader from "../../components/SiteHeader";
+import { djayBotPage } from "../../lib/djayBot";
+import { DjayBotService } from "../../components/DjayBotRecommendations";
 import TrackedLink from "../../components/TrackedLink";
 
 export const metadata = {
@@ -46,6 +48,7 @@ const services = [
     nextAction: "Discuss a mobile app"
   },
   {
+    showDjayBot: true,
     title: "AI Automation and Agents",
     problem: "A team loses time to repeated handoffs, manual processing, or the same questions across disconnected systems.",
     deliverable: "An automated workflow, assistant, chatbot, voice system, or document process with explicit human checkpoints.",
@@ -130,6 +133,8 @@ const structuredData = {
   }
 };
 
+const djayBot = djayBotPage("en", "service");
+
 export default function ServicePage() {
   const enquiryEvent = {
     source_path: "/service/en/",
@@ -142,7 +147,7 @@ export default function ServicePage() {
 
   return (
     <>
-      <SiteHeader locale="en" currentRoute="service" />
+      <SiteHeader locale="en" currentRoute="service" djayBot={djayBot} />
       <main className="service-page">
         <script
           type="application/ld+json"
@@ -202,6 +207,7 @@ export default function ServicePage() {
                 <p><strong>Problem:</strong> {service.problem}</p>
                 <p><strong>Typical deliverable:</strong> {service.deliverable}</p>
                 <a href="/development/en/">{service.nextAction}</a>
+                {service.showDjayBot && <DjayBotService page={djayBot} />}
               </article>
             ))}
           </div>
